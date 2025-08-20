@@ -143,6 +143,10 @@ Contributors
 
   - Yan Chirino <yan.chirino@iku.solutions>
 
+- `Batista10 <https://batista10.cat/>`__:
+
+  - Pol Comas i Romero <pol@batista10.cat>
+
 Maintainers
 -----------
 
