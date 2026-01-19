@@ -73,6 +73,7 @@ patch(SaleOrderLineProductField.prototype, {
             default_auto_renew_rule_type: this.props.record.data.auto_renew_rule_type,
             default_contract_start_date_method:
                 this.props.record.data.contract_start_date_method,
+            default_avoid_create_contract: this.props.record.data.avoid_create_contract,
         };
     },
 
@@ -87,6 +88,7 @@ patch(SaleOrderLineProductField.prototype, {
             is_auto_renew: this.props.record.data.is_auto_renew,
             auto_renew_interval: this.props.record.data.auto_renew_interval,
             auto_renew_rule_type: this.props.record.data.auto_renew_rule_type,
+            avoid_create_contract: this.props.record.data.avoid_create_contract,
         };
     },
 
