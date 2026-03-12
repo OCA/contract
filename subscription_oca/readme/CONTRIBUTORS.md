@@ -11,3 +11,4 @@
   - Yan Chirino  \<<yan.chirino@iku.solutions>\>
 - [Batista10](https://batista10.cat/):
   - Pol Comas i Romero \<<pol@batista10.cat>\>
+- Cyril Vinh-Tung \<<cyril@invitu.com>\>
