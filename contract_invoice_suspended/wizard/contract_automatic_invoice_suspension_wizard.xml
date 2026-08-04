@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 ACSONE SA/NV
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record
+        id="contract_automatic_invoice_suspension_wizard_view_form"
+        model="ir.ui.view"
+    >
+        <field name="name">contract.automatic.invoice.suspension.wizard.form</field>
+        <field name="model">contract.automatic.invoice.suspension.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Suspend Automatic Invoicing">
+                <group>
+                    <field name="contract_id" invisible="1" />
+                    <field name="reason_id" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Confirm"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
