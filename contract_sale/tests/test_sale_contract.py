@@ -1,7 +1,7 @@
 # Copyright 2022 ForgeFlow - Joan Mateu
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
 
-from odoo import Command
+from odoo import SUPERUSER_ID, Command
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -120,3 +120,27 @@ class TestSaleContract(BaseCommon):
             .search([])
         )
         self.assertEqual(contract_modify.name, "Test_contract_to_modify")
+
+    def test_05_contract_access_rights_are_loaded_from_csv(self):
+        """Sales users get the expected contract access rights."""
+        own_access = self.env.ref(
+            "contract_sale.contract_contract_own_salesman"
+        ).with_user(SUPERUSER_ID)
+        all_access = self.env.ref("contract_sale.contract_contract_see_all").with_user(
+            SUPERUSER_ID
+        )
+        contract_model = self.env.ref("contract.model_contract_contract")
+
+        self.assertEqual(own_access.model_id, contract_model)
+        self.assertEqual(
+            own_access.group_id, self.env.ref("sales_team.group_sale_salesman")
+        )
+        self.assertEqual(own_access.operation, "cru")
+        self.assertTrue(own_access.domain)
+        self.assertEqual(all_access.model_id, contract_model)
+        self.assertEqual(
+            all_access.group_id,
+            self.env.ref("sales_team.group_sale_salesman_all_leads"),
+        )
+        self.assertEqual(all_access.operation, "cru")
+        self.assertFalse(all_access.domain)
