@@ -23,7 +23,10 @@
                         </group>
                         <group name="group_main_right">
                             <field name="journal_id" />
-                            <field name="pricelist_id" domain="pricelist_id_domain" />
+                            <field
+                                name="pricelist_id"
+                                domain="pricelist_id_domain or []"
+                            />
                             <field
                                 name="company_id"
                                 options="{'no_create': True}"
@@ -61,8 +64,16 @@
                                         column_invisible="True"
                                     />
                                     <field name="sequence" widget="handle" />
-                                    <field name="product_id" />
-                                    <field name="name" widget="section_and_note_text" />
+                                    <column
+                                        name="product_and_description"
+                                        string="Description"
+                                    >
+                                        <field
+                                            name="product_id"
+                                            invisible="display_type in ('line_section', 'line_note')"
+                                        />
+                                        <field name="name" widget="text" />
+                                    </column>
                                     <field name="quantity" />
                                     <field name="uom_id" />
                                     <field
