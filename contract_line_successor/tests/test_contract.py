@@ -4,7 +4,9 @@
 from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
+from freezegun import freeze_time
 
+from odoo import fields
 from odoo.exceptions import ValidationError
 
 from odoo.addons.contract.tests.test_contract import (
@@ -605,15 +607,16 @@ class TestContractSuccessor(TestContract):
         self.assertTrue(line_3.successor_contract_line_id)
         self.assertFalse(line_4.successor_contract_line_id)
 
+    @freeze_time("2023-05-01")
     def test_renew_create_new_line(self):
-        date_start = self.today - relativedelta(months=9)
+        date_start = fields.Date.today() - relativedelta(months=9)
         date_end = date_start + relativedelta(months=12) - relativedelta(days=1)
         self.acct_line.write(
             {
                 "is_auto_renew": True,
                 "date_start": date_start,
                 "recurring_next_date": date_start,
-                "date_end": self.today,
+                "date_end": fields.Date.today(),
             }
         )
         self.acct_line._onchange_is_auto_renew()
@@ -624,16 +627,17 @@ class TestContractSuccessor(TestContract):
         self.assertEqual(new_line.date_start, date_start + relativedelta(months=12))
         self.assertEqual(new_line.date_end, date_end + relativedelta(months=12))
 
+    @freeze_time("2023-05-01")
     def test_renew_extend_original_line(self):
         self.contract.company_id.create_new_line_at_contract_line_renew = False
-        date_start = self.today - relativedelta(months=9)
+        date_start = fields.Date.today() - relativedelta(months=9)
         date_end = date_start + relativedelta(months=12) - relativedelta(days=1)
         self.acct_line.write(
             {
                 "is_auto_renew": True,
                 "date_start": date_start,
                 "recurring_next_date": date_start,
-                "date_end": self.today,
+                "date_end": fields.Date.today(),
             }
         )
         self.acct_line._onchange_is_auto_renew()
