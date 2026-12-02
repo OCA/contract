@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: subscription_oca_rating
 #: model:mail.template,body_html:subscription_oca_rating.mail_template_subscription_rating_request
@@ -45,169 +47,201 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<t t-set=\"access_token\" t-value=\"object._rating_get_access_token()\"/>\n"
+"            <t t-set=\"partner\" t-value=\"object._rating_get_partner()\"/>\n"
+"            <div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>\n"
+"                    Salve\n"
+"                    <t t-out=\"partner.name or ''\"/>,\n"
+"                </p>\n"
+"                <p>\n"
+"                    Vorremmo sapere cosa ne pensi del tuo abbonamento\n"
+"                    (<t t-out=\"object.name or ''\"/>).\n"
+"                    Valuta la tua esperienza facendo clic su una delle "
+"faccine qui sotto.\n"
+"                </p>\n"
+"                <table summary=\"Valutazione\" style=\"margin: 16px 0;\">\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 0 8px;\">\n"
+"                            <a t-attf-href=\"/rate/{{ access_token }}/5\" "
+"title=\"Soddisfatto\">😊</a>\n"
+"                        </td>\n"
+"                        <td style=\"padding: 0 8px;\">\n"
+"                            <a t-attf-href=\"/rate/{{ access_token }}/3\" "
+"title=\"Discreto\">😐</a>\n"
+"                        </td>\n"
+"                        <td style=\"padding: 0 8px;\">\n"
+"                            <a t-attf-href=\"/rate/{{ access_token }}/1\" "
+"title=\"Insoddisfatto\">😞</a>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            </div>\n"
+"        "
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Azione richiesta"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Conteggio allegati"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_avg
 msgid "Average Rating"
-msgstr ""
+msgstr "Valutazione media"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: subscription_oca_rating
 #: model_terms:ir.ui.view,arch_db:subscription_oca_rating.sale_subscription_form_rating
 msgid "Email the customer asking for a rating of this subscription."
 msgstr ""
+"Invia un'email al cliente chiedendo una valutazione di questo abbonamento."
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Chi segue"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Chi segue (Partner)"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Ha messaggi"
 
 #. module: subscription_oca_rating
 #: model:mail.template,subject:subscription_oca_rating.mail_template_subscription_rating_request
 msgid "How would you rate your {{ object.template_id.name }} subscription?"
-msgstr ""
+msgstr "Come valuteresti il tuo abbonamento {{ object.template_id.name }}?"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,help:subscription_oca_rating.field_sale_subscription__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se selezionata, i nuovi messaggi richiedono attenzione."
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,help:subscription_oca_rating.field_sale_subscription__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se selezionata, alcuni messaggi hanno un errore di consegna."
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Sta seguendo"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Errore di consegna messaggio"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Messaggi"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Numero di azioni"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Numero di errori"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,help:subscription_oca_rating.field_sale_subscription__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Numero di messaggi che richiedono un'azione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,help:subscription_oca_rating.field_sale_subscription__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Numero di messaggi con errore di consegna"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_avg_text
 msgid "Rating Avg Text"
-msgstr ""
+msgstr "Testo valutazione media"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_last_feedback
 msgid "Rating Last Feedback"
-msgstr ""
+msgstr "Ultimo commento valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_last_image
 msgid "Rating Last Image"
-msgstr ""
+msgstr "Ultima immagine valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_last_value
 msgid "Rating Last Value"
-msgstr ""
+msgstr "Ultimo valore valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_percentage_satisfaction
 msgid "Rating Satisfaction"
-msgstr ""
+msgstr "Soddisfazione valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_last_text
 msgid "Rating Text"
-msgstr ""
+msgstr "Testo valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_count
 msgid "Rating count"
-msgstr ""
+msgstr "Numero valutazioni"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__rating_ids
 #: model_terms:ir.ui.view,arch_db:subscription_oca_rating.sale_subscription_form_rating
 msgid "Ratings"
-msgstr ""
+msgstr "Valutazioni"
 
 #. module: subscription_oca_rating
 #: model_terms:ir.ui.view,arch_db:subscription_oca_rating.sale_subscription_form_rating
 msgid "Send rating request"
-msgstr ""
+msgstr "Invia richiesta di valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model,name:subscription_oca_rating.model_sale_subscription
 msgid "Subscription"
-msgstr ""
+msgstr "Abbonamento"
 
 #. module: subscription_oca_rating
 #: model:mail.template,name:subscription_oca_rating.mail_template_subscription_rating_request
 msgid "Subscription: Rating request"
-msgstr ""
+msgstr "Abbonamento: richiesta di valutazione"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,field_description:subscription_oca_rating.field_sale_subscription__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Messaggi sito web"
 
 #. module: subscription_oca_rating
 #: model:ir.model.fields,help:subscription_oca_rating.field_sale_subscription__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Cronologia comunicazioni sito web"
 
 #. module: subscription_oca_rating
 #: model_terms:ir.ui.view,arch_db:subscription_oca_rating.sale_subscription_search_rating
 msgid "With ratings"
-msgstr ""
+msgstr "Con valutazioni"
