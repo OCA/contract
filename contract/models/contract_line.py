@@ -103,15 +103,8 @@ class ContractLine(models.Model):
         readonly=True,
     )
 
-    @api.depends(
-        "last_date_invoiced",
-        "date_start",
-        "date_end",
-        "contract_id.last_date_invoiced",
-        "contract_id.contract_line_ids.last_date_invoiced",
-    )
     # pylint: disable=missing-return
-    def _compute_next_period_date_start(self):
+    def _rectify_next_period_date_start(self):
         """Rectify next period date start if another line in the contract has been
         already invoiced previously when the recurrence is by contract.
         """
@@ -125,9 +118,6 @@ class ContractLine(models.Model):
                 if rec.date_end and next_period_date_start > rec.date_end:
                     next_period_date_start = False
                 rec.next_period_date_start = next_period_date_start
-            else:
-                rest |= rec
-        super(ContractLine, rest)._compute_next_period_date_start()
 
     @api.depends("contract_id.date_end", "contract_id.line_recurrence")
     def _compute_date_end(self):
@@ -648,6 +638,7 @@ class ContractLine(models.Model):
                     "last_date_invoiced": last_date_invoiced,
                 }
             )
+        self._rectify_next_period_date_start()
 
     def _delay(self, delay_delta):
         """
@@ -1110,3 +1101,9 @@ class ContractLine(models.Model):
     ):
         self.ensure_one()
         return self.quantity if not self.display_type else 0.0
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        records._rectify_next_period_date_start()
+        return records
