@@ -1,0 +1,2 @@
+- \[APSL-Nagarro\](<https://www.apsl.tech>):
+  - Miquel Pascual \<\<miquel.pascual@nagarro.com\>\>

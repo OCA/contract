@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_contract_line_customer"
+        name="Customer Contract Lines"
+        parent="account.menu_finance_receivables"
+        action="contract.action_customer_contract_lines"
+        sequence="99"
+    />
+    <menuitem
+        id="menu_contract_line_supplier"
+        name="Supplier Contract Lines"
+        parent="account.menu_finance_payables"
+        action="contract.action_supplier_contract_lines"
+        sequence="99"
+    />
+    <menuitem
+        id="menu_contract_line_sale"
+        name="Contract Lines"
+        parent="sale.sale_order_menu"
+        action="contract.action_customer_contract_lines"
+        sequence="22"
+        groups="sales_team.group_sale_salesman"
+    />
+</odoo>
