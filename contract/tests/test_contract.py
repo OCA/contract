@@ -1740,6 +1740,8 @@ class TestContract(TestContractBase):
         self.assertFalse(self.contract2.manual_currency_id)
 
     def test_journal_currency_pricelist_domain(self):
+        # The pricelist field is only in the form for the pricelist group.
+        self.env.user.group_ids += self.env.ref("product.group_product_pricelist")
         currency_eur = self.env.ref("base.EUR")
         currency_cad = self.env.ref("base.CAD")
         journal_eur = self.env["account.journal"].create(
