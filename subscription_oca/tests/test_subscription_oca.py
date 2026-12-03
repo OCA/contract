@@ -353,12 +353,88 @@ class TestSubscriptionOCA(TransactionCase):
         "SaleSubscription.generate_invoice"
     )
     def test_subscription_oca_sub_cron_error(self, generate_invoice_patch):
-        # Simulate something failing in generating an invoice,
-        # we expect something being logged
+        # Simulate something failing in generating an invoice: the cron
+        # must not crash, the error is logged for each failing subscription
         generate_invoice_patch.side_effect = exceptions.UserError("Error")
-        with mute_logger("odoo.addons.subscription_oca.models.sale_subscription"):
-            with self.assertRaises(exceptions.UserError):
-                self.sub1.cron_subscription_management()
+        with self.assertLogs(
+            "odoo.addons.subscription_oca.models.sale_subscription", level="ERROR"
+        ) as logs:
+            self.sub1.cron_subscription_management()
+        self.assertTrue(logs.output)
+
+    def _create_product_without_income_account(self):
+        categ = self.env["product.category"].create(
+            {"name": "Category without income account"}
+        )
+        categ.property_account_income_categ_id = False
+        product = self.env["product.product"].create(
+            {
+                "name": "Subscribable product without income account",
+                "type": "service",
+                "subscribable": True,
+                "categ_id": categ.id,
+                "list_price": 10.0,
+            }
+        )
+        product.property_account_income_id = False
+        return product
+
+    def test_subscription_oca_sub_cron_db_error_in_progress(self):
+        # A database error on one in-progress subscription must not prevent
+        # the other subscriptions from being invoiced
+        product_ko = self._create_product_without_income_account()
+        today = fields.Date.today()
+        sub_ko = self.create_sub(
+            {
+                "in_progress": True,
+                "recurring_next_date": today - relativedelta(days=2),
+            }
+        )
+        self.create_sub_line(sub_ko, product_ko.id)
+        sub_ok = self.create_sub(
+            {
+                "in_progress": True,
+                "partner_id": self.partner_2.id,
+                "recurring_next_date": today,
+            }
+        )
+        self.create_sub_line(sub_ok)
+        with mute_logger(
+            "odoo.sql_db", "odoo.addons.subscription_oca.models.sale_subscription"
+        ):
+            sub_ko.cron_subscription_management()
+        Move = self.env["account.move"]
+        self.assertFalse(Move.search([("subscription_id", "=", sub_ko.id)]))
+        self.assertEqual(sub_ko.recurring_next_date, today - relativedelta(days=2))
+        self.assertEqual(len(Move.search([("subscription_id", "=", sub_ok.id)])), 1)
+
+    def test_subscription_oca_sub_cron_db_error_pre_stage(self):
+        # A database error on a subscription starting today must not crash
+        # the cron, and its start must be rolled back
+        product_ko = self._create_product_without_income_account()
+        today = fields.Date.today()
+        sub_ko = self.create_sub({"stage_id": self.stage_2.id, "date_start": today})
+        # Set after create: passing it with date_start forces a draft stage
+        sub_ko.recurring_next_date = today - relativedelta(days=2)
+        self.create_sub_line(sub_ko, product_ko.id)
+        self.assertEqual(sub_ko.stage_id.type, "pre")
+        sub_ok = self.create_sub(
+            {
+                "in_progress": True,
+                "partner_id": self.partner_2.id,
+                "recurring_next_date": today,
+            }
+        )
+        self.create_sub_line(sub_ok)
+        with mute_logger(
+            "odoo.sql_db", "odoo.addons.subscription_oca.models.sale_subscription"
+        ):
+            sub_ko.cron_subscription_management()
+        Move = self.env["account.move"]
+        self.assertFalse(Move.search([("subscription_id", "=", sub_ko.id)]))
+        self.assertEqual(sub_ko.stage_id, self.stage_2)
+        self.assertFalse(sub_ko.in_progress)
+        self.assertEqual(len(Move.search([("subscription_id", "=", sub_ok.id)])), 1)
 
     def test_subscription_oca_sub_cron(self):
         # sale.subscription

@@ -141,26 +141,43 @@ class SaleSubscription(models.Model):
         today = date.today()
         for subscription in self.search([], order="recurring_next_date asc"):
             subscription = subscription.with_company(subscription.company_id)
+            # Each subscription runs in its own savepoint: an error (including
+            # a database error) on one subscription must not abort the cron
+            # transaction nor roll back the other subscriptions.
             if subscription.in_progress:
                 if (
                     subscription.recurring_next_date <= today
                     and subscription.sale_subscription_line_ids
                 ):
                     try:
-                        subscription.generate_invoice()
+                        with self.env.cr.savepoint():
+                            subscription.generate_invoice()
                     except Exception:
-                        logger.exception("Error on subscription invoice generate")
+                        logger.exception(
+                            "Error on subscription %s invoice generate",
+                            subscription.id,
+                        )
                 if (
                     not subscription.recurring_rule_boundary
                     and subscription.date <= today
                 ):
-                    subscription.close_subscription()
+                    try:
+                        with self.env.cr.savepoint():
+                            subscription.close_subscription()
+                    except Exception:
+                        logger.exception(
+                            "Error closing subscription %s", subscription.id
+                        )
 
             elif (
                 subscription.date_start <= today and subscription.stage_id.type == "pre"
             ):
-                subscription.action_start_subscription()
-                subscription.generate_invoice()
+                try:
+                    with self.env.cr.savepoint():
+                        subscription.action_start_subscription()
+                        subscription.generate_invoice()
+                except Exception:
+                    logger.exception("Error starting subscription %s", subscription.id)
 
     @api.depends("sale_subscription_line_ids")
     def _compute_total(self):
