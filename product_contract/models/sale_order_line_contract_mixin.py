@@ -157,6 +157,7 @@ class SaleOrderLineContractMixin(models.AbstractModel):
         store=True,
         readonly=False,
     )
+    avoid_create_contract = fields.Boolean()
 
     @api.depends("product_id", "company_id")
     def _compute_contract_template_id(self):

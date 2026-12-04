@@ -87,6 +87,8 @@ class SaleOrderLine(models.Model):
         contract_line_model = self.env["contract.line"]
         contract_line = self.env["contract.line"]
         for rec in self:
+            if rec.avoid_create_contract:
+                continue
             predecessor = self.env["contract.line"]
 
             if rec.contract_line_id._should_set_successor(rec.date_start):
