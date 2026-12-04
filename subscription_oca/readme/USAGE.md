@@ -46,3 +46,7 @@ To pause and resume a subscription:
 3.  Press *Resume* to reactivate it manually. If a *Resume on* date was
     set, the cron resumes the subscription automatically once that date
     is reached. Leaving the date empty pauses it indefinitely.
+
+To automatically start subscription when the sale order is confirmed :
+1.  Go to Sales/Configuration/Settings
+2.  Tick the option *Automatic Subscription Start*

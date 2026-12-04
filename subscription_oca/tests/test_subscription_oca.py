@@ -128,6 +128,13 @@ class TestSubscriptionOCA(ProductCommon, BaseCommon):
                 "recurring_rule_type": "days",
             }
         )
+        # Product with subscription
+        cls.product_3 = cls._create_product(
+            name="product_3",
+            list_price=100.0,
+            subscribable=True,
+            subscription_template_id=cls.tmpl5.id,
+        )
 
         cls.stage = cls.env["sale.subscription.stage"].create(
             {
@@ -138,6 +145,12 @@ class TestSubscriptionOCA(ProductCommon, BaseCommon):
             {
                 "name": "Test Sub Stage 2",
                 "type": "pre",
+            }
+        )
+        cls.stage_3 = cls.env["sale.subscription.stage"].create(
+            {
+                "name": "Test Sub Stage 3 in progress",
+                "type": "in_progress",
             }
         )
         cls.tag = cls.env["sale.subscription.tag"].create(
@@ -361,6 +374,53 @@ class TestSubscriptionOCA(ProductCommon, BaseCommon):
         action = so.action_view_subscriptions()
         self.assertIsInstance(action, dict)
         so.with_context(uid=1).action_confirm()  # without subs.
+
+    def test_subscription_oca_sale_order_no_autostart(self):
+        so = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "partner_invoice_id": self.partner.id,
+                "partner_shipping_id": self.partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "name": self.product_3.name,
+                            "product_id": self.product_3.id,
+                            "product_uom_qty": 2,
+                            "product_uom_id": self.product_3.uom_id.id,
+                            "price_unit": self.product_3.list_price,
+                        },
+                    )
+                ],
+            }
+        )
+        so.with_context(uid=1).action_confirm()
+        so._compute_subscriptions_count()
+        self.assertEqual(so.subscription_ids.stage_id.name, False)
+
+    def test_subscription_oca_sale_order_autostart(self):
+        self.env.company.automatic_subscription_start = True
+        so = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "partner_invoice_id": self.partner.id,
+                "partner_shipping_id": self.partner.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "name": self.product_3.name,
+                            "product_id": self.product_3.id,
+                            "product_uom_qty": 2,
+                            "product_uom_id": self.product_3.uom_id.id,
+                            "price_unit": self.product_3.list_price,
+                        },
+                    )
+                ],
+            }
+        )
+        so.with_context(uid=1).action_confirm()
+        so._compute_subscriptions_count()
+        self.assertEqual(so.subscription_ids.stage_id.type, "in_progress")
 
     def test_subscription_oca_sub_lines(self):
         # sale.subscription.line
@@ -704,6 +764,17 @@ class TestSubscriptionOCA(ProductCommon, BaseCommon):
         action = invoice.action_open_subscription()
         self.assertEqual(action["res_id"], self.sub1.id)
 
+    def test_subscription_oca_date_start(self):
+        self.sub6.write({"stage_id": self.stage_3})
+        self.assertEqual(fields.Date.to_string(self.sub6.date_start), "2099-01-01")
+        self.sub3.write({"stage_id": self.stage_3})
+        self.assertEqual(self.sub3.date_start, fields.Date.today())
+
+    def test_subscription_oca_date_start_empty(self):
+        self.sub3.date_start = False
+        self.sub3.write({"stage_id": self.stage_3})
+        self.assertEqual(self.sub3.date_start, fields.Date.today())
+
     def _collect_all_sub_test_results(self, subscription):
         """Creates the invoice of a subscription and returns its data
         :param subscription: subscription to invoice
@@ -791,3 +862,121 @@ class TestSubscriptionOCA(ProductCommon, BaseCommon):
             10.0,
             "Manual discount was lost after changing the quantity (Bug #1320)",
         )
+
+    def test_display_type_section_line_computes_and_prepares(self):
+        # Section line
+        line = self.env["sale.subscription.line"].create(
+            {
+                "company_id": 1,
+                "sale_subscription_id": self.sub1.id,
+                "display_type": "line_section",
+                "name": "Plans and prices",
+                "sequence": 5,
+            }
+        )
+
+        # Computes: must be all zero or empty
+        self.assertEqual(line.price_unit, 0.0)
+        self.assertEqual(line.discount, 0.0)
+        self.assertEqual(line.price_subtotal, 0.0)
+        self.assertEqual(line.price_total, 0.0)
+        self.assertEqual(line.amount_tax_line_amount, 0.0)
+        self.assertFalse(line.tax_ids, "tax_ids must be empty with display_type")
+
+        # The name should not be overwritten by the product (it keeps what we set)
+        self.assertEqual(line.name, "Plans and prices")
+
+        # Prepare values: only display fields
+        so_vals = line._prepare_sale_order_line()
+        self.assertEqual(so_vals.get("display_type"), "line_section")
+        self.assertEqual(so_vals.get("name"), "Plans and prices")
+        self.assertEqual(so_vals.get("sequence"), 5)
+
+        # It should not include product/price keys
+        self.assertNotIn("product_id", so_vals)
+        self.assertNotIn("price_unit", so_vals)
+        self.assertNotIn("discount", so_vals)
+        self.assertNotIn("tax_ids", so_vals)
+
+        aml_vals = line._prepare_account_move_line()
+        self.assertEqual(aml_vals.get("display_type"), "line_section")
+        self.assertEqual(aml_vals.get("name"), "Plans and prices")
+        self.assertEqual(aml_vals.get("sequence"), 5)
+        self.assertNotIn("product_id", aml_vals)
+        self.assertNotIn("price_unit", aml_vals)
+        self.assertNotIn("discount", aml_vals)
+        self.assertNotIn("tax_ids", aml_vals)
+
+    def test_display_type_note_line_computes_and_prepares(self):
+        # Note line
+        line = self.env["sale.subscription.line"].create(
+            {
+                "company_id": 1,
+                "sale_subscription_id": self.sub1.id,
+                "display_type": "line_note",
+                "name": "Note: discount applicable from the 2nd year",
+                "sequence": 15,
+            }
+        )
+        # Computes: zero / empty
+        self.assertEqual(line.price_unit, 0.0)
+        self.assertEqual(line.discount, 0.0)
+        self.assertEqual(line.price_subtotal, 0.0)
+        self.assertEqual(line.price_total, 0.0)
+        self.assertEqual(line.amount_tax_line_amount, 0.0)
+        self.assertFalse(line.tax_ids)
+
+        # Prepare values: only display fields
+        so_vals = line._prepare_sale_order_line()
+        self.assertEqual(so_vals.get("display_type"), "line_note")
+        self.assertEqual(
+            so_vals.get("name"), "Note: discount applicable from the 2nd year"
+        )
+        self.assertEqual(so_vals.get("sequence"), 15)
+        self.assertNotIn("product_id", so_vals)
+        self.assertNotIn("price_unit", so_vals)
+        self.assertNotIn("discount", so_vals)
+        self.assertNotIn("tax_ids", so_vals)
+
+        aml_vals = line._prepare_account_move_line()
+        self.assertEqual(aml_vals.get("display_type"), "line_note")
+        self.assertEqual(
+            aml_vals.get("name"), "Note: discount applicable from the 2nd year"
+        )
+        self.assertEqual(aml_vals.get("sequence"), 15)
+        self.assertNotIn("product_id", aml_vals)
+        self.assertNotIn("price_unit", aml_vals)
+        self.assertNotIn("discount", aml_vals)
+        self.assertNotIn("tax_ids", aml_vals)
+
+    def test_display_type_toggle_from_normal_line(self):
+        # Start with a normal line (with product) so that there are amounts > 0
+        line = self.create_sub_line(self.sub1, self.product_1.id)
+        self.assertGreater(line.price_subtotal, 0.0)
+        self.assertTrue(line.tax_ids)
+
+        # Now we convert it to a display line (note or section)
+        line.display_type = "line_note"
+        # Computes must be all zero/empty
+        self.assertEqual(line.price_unit, 0.0)
+        self.assertEqual(line.discount, 0.0)
+        self.assertEqual(line.price_subtotal, 0.0)
+        self.assertEqual(line.price_total, 0.0)
+        self.assertEqual(line.amount_tax_line_amount, 0.0)
+        self.assertFalse(line.tax_ids)
+
+        # Prepared values have to be display
+        so_vals = line._prepare_sale_order_line()
+        self.assertEqual(so_vals.get("display_type"), "line_note")
+        self.assertIn("name", so_vals)
+        self.assertNotIn("product_id", so_vals)
+        self.assertNotIn("price_unit", so_vals)
+        self.assertNotIn("discount", so_vals)
+
+        aml_vals = line._prepare_account_move_line()
+        self.assertEqual(aml_vals.get("display_type"), "line_note")
+        self.assertIn("name", aml_vals)
+        self.assertNotIn("product_id", aml_vals)
+        self.assertNotIn("price_unit", aml_vals)
+        self.assertNotIn("discount", aml_vals)
+        self.assertNotIn("tax_ids", aml_vals)
