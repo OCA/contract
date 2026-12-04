@@ -90,6 +90,9 @@ Usage
    price list and lines when creating a contract. To use it, just select
    the template on the contract and fields will be filled automatically.
 
+- If you are an Accounting Administrator, you can merge Contracts
+  together by selecting them, and then Actions > Merge. Note that all
+  the selected contracts must be for the same partner.
 - Contracts appear in portal to following users in every contract.
   Customer contracts are listed under *Your Contracts* and supplier
   contracts under *Our Contracts*, so a partner that is both never has
@@ -165,6 +168,10 @@ Contributors
 - `Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>`__
 
      - Bhavesh Heliconia
+
+- `PyTech <https://www.pytech.it>`__:
+
+  - Simone Rubino <simone.rubino@pytech.it>
 
 Maintainers
 -----------
