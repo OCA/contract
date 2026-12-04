@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="sale_quotation_convert_contract_view_form" model="ir.ui.view">
+        <field name="name">sale.quotation.convert.contract.form</field>
+        <field name="model">sale.quotation.convert.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="sale_id" />
+                        <field name="contract_template_id" />
+                        <field name="date_start" />
+                    </group>
+                    <group>
+                        <field name="recurring_invoicing_type" required="1" />
+                        <label for="recurring_interval" />
+                        <div class="o_row">
+                            <field name="recurring_interval" required="1" />
+                            <field name="recurring_rule_type" required="1" />
+                        </div>
+                        <field name="generation_type" required="1" />
+                        <field
+                            name="sale_autoconfirm"
+                            invisible="generation_type != 'sale'"
+                        />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_convert_to_contract"
+                        type="object"
+                        string="Convert to Contract"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"
+                        data-hotkey="x"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
