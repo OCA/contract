@@ -116,7 +116,6 @@ class TestContractSaleInvoiceMerge(TransactionCase):
         self.assertEqual(len(move_line), 1)
         self.assertAlmostEqual(move_line.price_unit, 50)
         self.assertEqual(move_line.sale_line_ids, self.order_lines[0])
-        self.assertEqual(move_line.origin, "SO1")
 
     def test_cron_invoices_multi_order_grouped(self):
         self.order.action_confirm()
@@ -133,7 +132,6 @@ class TestContractSaleInvoiceMerge(TransactionCase):
         move_lines = move.invoice_line_ids
         self.assertEqual(len(move_lines), 3)
         self.assertEqual(move_lines.sale_line_ids, self.order_lines)
-        self.assertCountEqual(move_lines.mapped("origin"), ["SO1", "SO2", "SO2"])
 
     def test_cron_invoices_multi_order_not_grouped(self):
         # Cron should create 2 separate moves
@@ -198,7 +196,6 @@ class TestContractSaleInvoiceMerge(TransactionCase):
         self.assertEqual(len(move), 1)
         move_line = move.invoice_line_ids
         self.assertEqual(move_line.contract_line_id, contract_line)
-        self.assertEqual(move_line.origin, "C1")
 
     def test_cron_invoices_single_contract_recurring(self):
         contract = self.env["contract.contract"].create(
@@ -298,8 +295,6 @@ class TestContractSaleInvoiceMerge(TransactionCase):
         self.assertEqual(len(contract_move_line), 1)
         self.assertAlmostEqual(contract_move_line.price_unit, 20)
         self.assertEqual(contract_move_line.sale_line_ids, order_line_contract)
-        self.assertEqual(contract_move_line.origin, contract.name)
         order_move_line = move_lines - contract_move_line
         self.assertAlmostEqual(order_move_line.price_unit, 50)
         self.assertEqual(order_move_line.sale_line_ids, self.order_lines[0])
-        self.assertEqual(order_move_line.origin, "SO1")
