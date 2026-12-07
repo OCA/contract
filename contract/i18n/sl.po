@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-21 18:22+0000\n"
-"PO-Revision-Date: 2026-11-16 11:51+0000\n"
+"PO-Revision-Date: 2026-12-07 13:46+0000\n"
 "Last-Translator: Matjaz Mozetic <matjaz@luxim.si>\n"
 "Language-Team: Slovenian (https://www.transifex.com/oca/teams/23907/sl/)\n"
 "Language: sl\n"
@@ -23,7 +23,7 @@ msgstr ""
 #. module: contract
 #: model:ir.actions.report,print_report_name:contract.report_contract
 msgid "(object._get_report_base_filename())"
-msgstr ""
+msgstr "(object._get_report_base_filename())"
 
 #. module: contract
 #: model:mail.template,body_html:contract.email_contract_template
@@ -104,6 +104,82 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
+"serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
+"                <p>Pozdravljeni, <t t-out=\"object.partner_id.name or '' \"/>"
+",</p>\n"
+"                <p>Ustvarjena je bila nova pogodba: </p>\n"
+"\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: "
+"30px;\">\n"
+"                    &amp;nbsp;&amp;nbsp;<strong>PODATKI O POGODBI</strong>"
+"<br/>\n"
+"                    &amp;nbsp;&amp;nbsp;Pogodba: <strong t-"
+"out=\"object.name\"/><br/>\n"
+"                    <t t-if=\"object.date_start\">\n"
+"                        &amp;nbsp;&amp;nbsp;Datum začetka veljavnosti "
+"pogodbe: <t t-out=\"object.date_start or ''\"/><br/>\n"
+"                    </t>\n"
+"\n"
+"                    <t t-if=\"object.user_id\">\n"
+"                    <t t-if=\"object.user_id.email\">\n"
+"                            &amp;nbsp;&amp;nbsp;Vaša kontaktna oseba: <a t-"
+"att-href=\"'mailto:%s?subject=Pogodba %s' % (object.user_id.email, "
+"object.name)\" t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                    <t t-else=\"\">\n"
+"                            &amp;nbsp;&amp;nbsp;Vaša kontaktna oseba: <t t-"
+"out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                </t>\n"
+"                </p>\n"
+"\n"
+"                <br/>\n"
+"                <p>Če imate kakršna koli vprašanja, se obrnite na nas.</p>\n"
+"                <p>Hvala, ker ste izbrali <t t-out=\"object.company_id.name "
+"or 'nas'\"/>!</p>\n"
+"                <br/>\n"
+"                <br/>\n"
+"                <div style=\"width: 375px; margin: 0px; padding: 0px; "
+"background-color: #8E0000; border-top-left-radius: 5px 5px; border-top-right-"
+"radius: 5px 5px; background-repeat: repeat no-repeat;\">\n"
+"                    <h3 style=\"margin: 0px; padding: 2px 14px; font-size: "
+"12px; color: #DDD;\">\n"
+"                        <strong style=\"text-transform:uppercase;\" t-"
+"out=\"object.company_id.name\"/>\n"
+"                    </h3>\n"
+"                </div>\n"
+"                <div style=\"width: 347px; margin: 0px; padding: 5px 14px; "
+"line-height: 16px; background-color: #F2F2F2;\">\n"
+"                    <span style=\"color: #222; margin-bottom: 5px; display: "
+"block; \">\n"
+"                        <address t-field=\"object.company_id.sudo()"
+".partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, "
+"&quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], "
+"&quot;no_marker&quot;: True}\"/>\n"
+"                    </span>\n"
+"                    <t t-if=\"object.company_id.phone\">\n"
+"                        <div style=\"margin-top: 0px; margin-right: 0px; "
+"margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; "
+"padding-bottom: 0px; padding-left: 0px; \">\n"
+"                            Telefon: <t t-out=\"object.company_id.phone\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                    <t t-if=\"object.company_id.website\">\n"
+"                        <div>\n"
+"                            Spletna stran: <a t-att-"
+"href=\"object.company_id.website\" t-out=\"object.company_id.website\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                </div>\n"
+"                <br/>\n"
+"                <a t-att-href=\"'%s/my/contracts/%s?access_token=%s' % "
+"(object.get_base_url(), object.id, object.access_token)\" target=\"_blank\" "
+"style=\"background-color:#875A7B;padding: 8px 16px 8px 16px; text-"
+"decoration: none; color: #fff; border-radius: 5px; font-size:13px;\">Ogled "
+"pogodbe</a>\n"
+"            </div>\n"
+"        "
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
@@ -315,7 +391,7 @@ msgstr "<strong>Odgovorni:</strong>"
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
 msgid "<strong>Start Date</strong>"
-msgstr ""
+msgstr "<strong>Datum začetka</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -385,7 +461,7 @@ msgstr "Dodaj sekcijo"
 #. odoo-python
 #: code:addons/contract/controllers/main.py:0
 msgid "All"
-msgstr ""
+msgstr "Vse"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__allowed_uom_ids
@@ -527,7 +603,7 @@ msgstr "Št. pogodb"
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
 msgid "Contract - %(name)s"
-msgstr ""
+msgstr "Pogodba - %(name)s"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_line
@@ -904,7 +980,7 @@ msgstr "E-poštna predloga pogodbe"
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__date_end
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
 msgid "End Date"
-msgstr ""
+msgstr "Končni datum"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__invoice_generation_error
