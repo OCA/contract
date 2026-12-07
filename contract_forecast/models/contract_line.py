@@ -144,9 +144,7 @@ class ContractLine(models.Model):
 
     def write(self, values):
         res = super().write(values)
-        if any(
-            [field in values for field in self._get_forecast_update_trigger_fields()]
-        ):
+        if any(field in values for field in self._get_forecast_update_trigger_fields()):
             for rec in self:
                 if rec.contract_id.company_id.enable_contract_forecast:
                     rec.with_delay()._generate_forecast_periods()

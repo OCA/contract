@@ -27,9 +27,7 @@ class ContractContract(models.Model):
 
     def write(self, values):
         res = super().write(values)
-        if any(
-            [field in values for field in self._get_forecast_update_trigger_fields()]
-        ):
+        if any(field in values for field in self._get_forecast_update_trigger_fields()):
             for rec in self:
                 if rec.company_id.enable_contract_forecast:
                     for contract_line in rec.contract_line_ids:

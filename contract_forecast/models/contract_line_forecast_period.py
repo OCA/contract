@@ -51,7 +51,7 @@ class ContractLineForecastPeriod(models.Model):
         help="Discount that is applied in generated invoices."
         " It should be less or equal to 100",
     )
-    company_id = fields.Many2one(comodel_name="res.company", string="Company")
+    company_id = fields.Many2one(comodel_name="res.company")
     currency_id = fields.Many2one(related="contract_id.currency_id", store=True)
 
     @api.depends("quantity", "price_unit", "discount")
