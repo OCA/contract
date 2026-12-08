@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 bosd
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_template_line_form_view" model="ir.ui.view">
+        <field name="model">contract.template.line</field>
+        <field name="inherit_id" ref="contract.contract_template_line_form_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <group name="one_time" invisible="display_type == 'line_note'">
+                    <field name="is_one_time" />
+                    <field
+                        name="one_time_invoice_timing"
+                        invisible="display_type or not is_one_time"
+                    />
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

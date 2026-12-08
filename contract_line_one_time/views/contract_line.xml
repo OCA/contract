@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 bosd
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_line_tree_view" model="ir.ui.view">
+        <field name="model">contract.line</field>
+        <field name="inherit_id" ref="contract.contract_line_tree_view" />
+        <field name="arch" type="xml">
+            <field name="discount" position="after">
+                <field name="is_one_time" optional="show" />
+                <field
+                    name="one_time_invoice_timing"
+                    optional="show"
+                    invisible="not is_one_time"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="contract_line_search_view" model="ir.ui.view">
+        <field name="model">contract.line</field>
+        <field name="inherit_id" ref="contract.contract_line_search_view" />
+        <field name="arch" type="xml">
+            <search position="inside">
+                <filter
+                    name="one_time"
+                    string="Invoiced Once"
+                    domain="[('is_one_time', '=', True)]"
+                />
+                <filter
+                    name="one_time_end"
+                    string="Invoiced at the End"
+                    domain="[('is_one_time', '=', True), ('one_time_invoice_timing', '=', 'end')]"
+                />
+            </search>
+        </field>
+    </record>
+</odoo>
