@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 bosd
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Show the discount on contracts only to users who see it on sale orders,
+         as it was before 18.0. -->
+    <record id="contract_contract_form_view" model="ir.ui.view">
+        <field name="model">contract.contract</field>
+        <field name="inherit_id" ref="contract.contract_contract_form_view" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='contract_line_fixed_ids']/list/field[@name='discount']"
+                position="attributes"
+            >
+                <attribute name="groups">sale.group_discount_per_so_line</attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='contract_line_ids']/list/field[@name='discount']"
+                position="attributes"
+            >
+                <attribute name="groups">sale.group_discount_per_so_line</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="contract_line_tree_view" model="ir.ui.view">
+        <field name="model">contract.line</field>
+        <field name="inherit_id" ref="contract.contract_line_tree_view" />
+        <field name="arch" type="xml">
+            <field name="discount" position="attributes">
+                <attribute name="groups">sale.group_discount_per_so_line</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="contract_template_form_view" model="ir.ui.view">
+        <field name="model">contract.template</field>
+        <field name="inherit_id" ref="contract.contract_template_form_view" />
+        <field name="arch" type="xml">
+            <field name="discount" position="attributes">
+                <attribute name="groups">sale.group_discount_per_so_line</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="contract_template_line_form_view" model="ir.ui.view">
+        <field name="model">contract.template.line</field>
+        <field name="inherit_id" ref="contract.contract_template_line_form_view" />
+        <field name="arch" type="xml">
+            <field name="discount" position="attributes">
+                <attribute name="groups">sale.group_discount_per_so_line</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
