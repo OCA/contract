@@ -485,6 +485,13 @@ msgid "Canceled"
 msgstr "Annulée"
 
 #. module: contract
+#. odoo-python
+#: code:addons/contract/models/contract_line.py:0
+#, python-format
+msgid "Cannot compute total value for contract line '%s': no end date is set."
+msgstr ""
+
+#. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_abstract_contract_line__product_uom_category_id
 #: model:ir.model.fields,field_description:contract.field_contract_line__product_uom_category_id
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__product_uom_category_id
@@ -964,6 +971,7 @@ msgstr ""
 #. module: contract
 #. odoo-python
 #: code:addons/contract/controllers/main.py:0
+#: model:ir.model.fields,field_description:contract.field_contract_contract__date
 #: model:ir.model.fields,field_description:contract.field_contract_modification__date
 #: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -995,6 +1003,7 @@ msgid "Date Start"
 msgstr "Date de début"
 
 #. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
 #: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
 msgid "Date end"
 msgstr "Date de fin"
@@ -1015,6 +1024,11 @@ msgstr "Date de la prochaine facture"
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
 msgid "Date of next invoice"
 msgstr "Date de la prochaine facture"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
+msgid "Date start"
+msgstr ""
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_abstract_contract__recurring_rule_type__daily
@@ -1634,6 +1648,11 @@ msgid "Next Period Start"
 msgstr "Début de la prochaine période"
 
 #. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
+msgid "Next invoice date"
+msgstr ""
+
+#. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_abstract_contract_line__display_type__line_note
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__display_type__line_note
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__display_type__line_note
@@ -1722,6 +1741,7 @@ msgstr "Autres informations"
 #: model:ir.model.fields,field_description:contract.field_contract_line__partner_id
 #: model:ir.model.fields,field_description:contract.field_contract_template__partner_id
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__partner_id
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
 msgid "Partner"
 msgstr "Partenaire"
 
@@ -1819,6 +1839,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:contract.field_contract_abstract_contract_line__product_id
 #: model:ir.model.fields,field_description:contract.field_contract_line__product_id
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__product_id
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
 msgid "Product"
 msgstr "Article"
 
@@ -2252,6 +2273,13 @@ msgstr ""
 "Cet indicateur est utilisé pour différencier une interruption définitive et "
 "une suspension pour laquelle l'utilisatreur n'est pas en mesure de planifier "
 "un successeut à l'avance"
+
+#. module: contract
+#: model:ir.model.fields,help:contract.field_contract_contract__date
+msgid ""
+"This is the date the contract is taken into account         (e.g.: signature "
+"date)"
+msgstr ""
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__state__to-renew
