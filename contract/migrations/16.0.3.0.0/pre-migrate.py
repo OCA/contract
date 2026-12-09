@@ -14,7 +14,7 @@ def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     _logger.info("Fill in date (signature date) on existing contracts")
     fields_spec = [
-        ("date", "contract.contract", "contract_contract", "date", "contract")
+        ("date", "contract.contract", "contract_contract", "date", None, "contract")
     ]
     openupgrade.add_fields(env, fields_spec)
 
