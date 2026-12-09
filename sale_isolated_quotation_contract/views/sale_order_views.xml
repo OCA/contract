@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form (sale_isolated_quotation_contract)</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_isolated_quotation.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//button[@name='action_convert_to_order']"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                >order_id or contract_id or state not in ('draft', 'sent')</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_convert_to_order']" position="after">
+                <button
+                    name="action_convert_to_contract"
+                    type="object"
+                    string="Convert to Contract"
+                    invisible="order_id or contract_id or state not in ('draft', 'sent')"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_contract"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-file-text-o"
+                    invisible="not contract_id or context.get('order_sequence', False)"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Contract</span>
+                    </div>
+                </button>
+            </xpath>
+            <field name="order_id" position="after">
+                <field
+                    name="contract_id"
+                    invisible="context.get('order_sequence', False) or not contract_id"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
