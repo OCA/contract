@@ -97,6 +97,11 @@ To pause and resume a subscription:
    set, the cron resumes the subscription automatically once that date
    is reached. Leaving the date empty pauses it indefinitely.
 
+To automatically start subscription when the sale order is confirmed :
+
+1. Go to Sales/Configuration/Settings
+2. Tick the option *Automatic Subscription Start*
+
 Known issues / Roadmap
 ======================
 
@@ -142,6 +147,12 @@ Contributors
 - `IKU Solutions <https://www.iku.solutions>`__:
 
   - Yan Chirino <yan.chirino@iku.solutions>
+
+- `Batista10 <https://batista10.cat/>`__:
+
+  - Pol Comas i Romero <pol@batista10.cat>
+
+- Cyril Vinh-Tung <cyril@invitu.com>
 
 Maintainers
 -----------

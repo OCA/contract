@@ -144,14 +144,34 @@
                             string="Subscription lines"
                             name="subscription_lines_page"
                         >
-                            <field name="sale_subscription_line_ids">
+                            <field
+                                name="sale_subscription_line_ids"
+                                widget="section_and_note_one2many"
+                            >
                                 <list editable="bottom">
+                                    <control>
+                                        <create string="Add a line" />
+                                        <create
+                                            string="Add a section"
+                                            context="{'default_display_type': 'line_section'}"
+                                        />
+                                        <create
+                                            string="Add a note"
+                                            context="{'default_display_type': 'line_note'}"
+                                        />
+                                    </control>
+                                    <field name="display_type" column_invisible="1" />
+                                    <field name="sequence" widget="handle" />
                                     <field name="currency_id" column_invisible="1" />
-                                    <field name="product_id" required="True" />
+                                    <field
+                                        name="product_id"
+                                        required="not display_type"
+                                        readonly="display_type"
+                                    />
                                     <field
                                         name="name"
-                                        required="True"
                                         widget="section_and_note_text"
+                                        required="not display_type"
                                     />
                                     <field
                                         name="analytic_distribution"
@@ -159,11 +179,19 @@
                                         optional="hide"
                                         groups="analytic.group_analytic_accounting"
                                         options="{'product_field': 'product_id', 'business_domain': 'sale_order'}"
+                                        invisible="display_type"
                                     />
-                                    <field name="product_uom_qty" required="True" />
-                                    <field name="price_unit" required="True" />
-                                    <field name="discount" required="True" />
-                                    <field name="tax_ids" widget="many2many_tags" />
+                                    <field
+                                        name="product_uom_qty"
+                                        invisible="display_type"
+                                    />
+                                    <field name="price_unit" invisible="display_type" />
+                                    <field name="discount" invisible="display_type" />
+                                    <field
+                                        name="tax_ids"
+                                        widget="many2many_tags"
+                                        invisible="display_type"
+                                    />
                                     <field
                                         name="price_subtotal"
                                         options="{'currency_field': 'currency_id'}"
@@ -231,6 +259,37 @@
                 </sheet>
 
                 <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_subscription_line_form" model="ir.ui.view">
+        <field name="name">sale.subscription.line.form</field>
+        <field name="model">sale.subscription.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="display_type" invisible="1" />
+                    <group invisible="display_type">
+                        <field name="product_id" required="not display_type" />
+                        <field name="product_uom_qty" />
+                        <field name="price_unit" />
+                        <field name="discount" />
+                        <field name="tax_ids" widget="many2many_tags" />
+                    </group>
+                    <label for="name" string="Description" invisible="display_type" />
+                    <label
+                        for="name"
+                        string="Section"
+                        invisible="display_type != 'line_section'"
+                    />
+                    <label
+                        for="name"
+                        string="Note"
+                        invisible="display_type != 'line_note'"
+                    />
+                    <field name="name" nolabel="1" />
+                </sheet>
             </form>
         </field>
     </record>
@@ -401,6 +460,21 @@
                     name="month_recurring_next_date"
                     string="Next invoice date"
                     date="recurring_next_date"
+                />
+                <filter
+                    name="in_progress"
+                    string="In progress"
+                    domain="[('in_progress','=', True)]"
+                />
+                <filter
+                    name="expired"
+                    string="Expired"
+                    domain="[('active','=', True), ('date','!=', False), ('date','&lt;', context_today().strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active','=', False)]"
                 />
                 <group>
                     <filter
