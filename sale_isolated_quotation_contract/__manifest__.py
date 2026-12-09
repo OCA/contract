@@ -11,6 +11,7 @@
     "license": "AGPL-3",
     "depends": ["sale_isolated_quotation", "contract_sale"],
     "data": [
+        "security/ir.model.access.csv",
         "wizards/sale_quotation_convert_contract_views.xml",
         "views/sale_order_views.xml",
         "views/contract_views.xml",
