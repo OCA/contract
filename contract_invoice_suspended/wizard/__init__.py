@@ -1,0 +1,1 @@
+from . import contract_automatic_invoice_suspension_wizard
