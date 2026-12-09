@@ -12,7 +12,10 @@
             <form string="Suspend Automatic Invoicing">
                 <group>
                     <field name="contract_id" invisible="1" />
-                    <field name="reason_id" />
+                    <field
+                        name="reason_id"
+                        options="{'no_create': 1, 'no_create_edit': 1, 'no_quick_create': 1}"
+                    />
                 </group>
                 <footer>
                     <button
