@@ -555,6 +555,24 @@ class TestContract(TestContractBase):
         del self.template_vals["name"]
         self.assertDictEqual(res, self.template_vals)
 
+    def test_onchange_contract_template_id_journal(self):
+        self.journal = self.env["account.journal"].create(
+            {
+                "name": "Sales contract journal",
+                "code": "CON-S",
+                "type": "sale",
+            }
+        )
+        self.template = self.env["contract.template"].create(
+            {
+                "name": "Test Journal",
+                "journal_id": self.journal.id,
+            }
+        )
+        with Form(self.contract) as contract_form:
+            contract_form.contract_template_id = self.template
+        self.assertEqual(self.contract.journal_id, self.journal)
+
     def test_onchange_contract_template_id_lines(self):
         """It should create invoice lines for the contract lines."""
         self.acct_line.cancel()
