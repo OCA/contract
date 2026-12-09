@@ -100,7 +100,11 @@
                                 domain="['|', ('contract_type', '=', contract_type), ('contract_type', '=', False)]"
                                 context="{'default_contract_type': contract_type}"
                             />
-                            <field name="pricelist_id" domain="pricelist_id_domain" />
+                            <field
+                                name="pricelist_id"
+                                domain="pricelist_id_domain"
+                                groups="product.group_product_pricelist"
+                            />
 
                             <field
                                 name="company_id"
@@ -498,7 +502,7 @@
                     filter_domain="['|', ('name','ilike',self), ('code','ilike',self)]"
                 />
                 <field name="journal_id" />
-                <field name="pricelist_id" />
+                <field name="pricelist_id" groups="product.group_product_pricelist" />
                 <separator />
                 <separator />
                 <filter
