@@ -6,6 +6,7 @@ from datetime import timedelta
 from dateutil.relativedelta import relativedelta
 
 from odoo.exceptions import ValidationError
+from odoo.tests import new_test_user
 
 from odoo.addons.contract.tests.test_contract import (
     TestContract,
@@ -445,6 +446,26 @@ class TestContractSuccessor(TestContract):
         self.assertTrue(new_line, "should create a new contract line")
         self.assertEqual(new_line.date_start, self.today + relativedelta(months=5))
         self.assertEqual(new_line.date_end, self.today + relativedelta(months=7))
+
+    def test_plan_successor_contract_line_non_admin(self):
+        """A contract manager without admin rights can plan a successor"""
+        user = new_test_user(
+            self.env, "contract_manager", groups="account.group_account_manager"
+        )
+        self.acct_line.write(
+            {
+                "date_start": self.today,
+                "recurring_next_date": self.today,
+                "date_end": self.today + relativedelta(months=3),
+                "is_auto_renew": False,
+            }
+        )
+        new_line = self.acct_line.with_user(user).plan_successor(
+            self.today + relativedelta(months=5),
+            self.today + relativedelta(months=7),
+            True,
+        )
+        self.assertEqual(self.acct_line.successor_contract_line_id, new_line)
 
     def test_overlap(self):
         self.acct_line.write(
