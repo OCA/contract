@@ -5,7 +5,9 @@
 
   - a section appears on the contract of each product it spans (up to the next
     section), so a section shared by several contracts is repeated in each,
-  - a note appears on the contract of the product line above it.
+  - a note appears on the contract of the nearest product line of its section,
+    looked up above the note first and below it otherwise, and is set to be
+    invoiced with that line.
 
 - When upselling or downselling an existing contract from a new sale order:
 
