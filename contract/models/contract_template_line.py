@@ -105,7 +105,15 @@ class ContractTemplateLine(models.Model):
             ("custom", "Custom"),
         ],
         default="with_previous_line",
-        help="When to invoice this note line relative to others.",
+        help="When to invoice this note line relative to others:\n"
+        "- With previous line: the note documents the line above it and is "
+        "invoiced whenever that line is. A note placed at the top of the "
+        "contract or right under a section header has no line above it, so it "
+        "is invoiced with the next line instead.\n"
+        "- With next line: the note documents the line below it and is "
+        "invoiced whenever that line is.\n"
+        "- Custom: the note has its own recurrence and is invoiced on its own "
+        "schedule.",
     )
     is_recurring_note = fields.Boolean(
         compute="_compute_is_recurring_note",

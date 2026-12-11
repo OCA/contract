@@ -29,6 +29,13 @@
     just select the template on the contract and fields will be filled
     automatically.
 
+- Contract lines can be organised with sections and notes, which are carried
+  over to the generated invoices. A note is invoiced along with the line it
+  documents: its *Note Invoicing Mode* tells whether that is the line above or
+  the line below it, and a note placed at the top of the contract or right
+  under a section header is invoiced with the next line in any case. The
+  setting is on the line form, reachable with the *View* button at the end
+  of the row.
 - If you are an Accounting Administrator, you can merge Contracts together by selecting them, and then Actions > Merge.
   Note that all the selected contracts must be for the same partner.
 - Contracts appear in portal to following users in every contract:

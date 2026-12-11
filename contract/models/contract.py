@@ -583,26 +583,31 @@ class ContractContract(models.Model):
         self.ensure_one()
 
         lines2invoice = previous = self.env["contract.line"]
-        current_section = current_note = False
+        # Display lines held back until an invoiceable line shows up below them:
+        # section headers and notes with nothing above
+        pending = self.env["contract.line"]
+        # Whether the line above is one of those held back lines:
+        # first line of the contract has nothing above.
+        previous_is_pending = True
         for line in self.contract_line_ids:
             if line.display_type == "line_section":
-                current_section = line
+                # A new section starts: whatever is still pending belongs to
+                # the previous one, which has nothing to invoice.
+                pending = line
+                previous_is_pending = True
             elif line.display_type == "line_note" and not line.is_recurring_note:
-                if line.note_invoicing_mode == "with_previous_line":
-                    if previous in lines2invoice:
-                        lines2invoice |= line
-                    current_note = False
-                elif line.note_invoicing_mode == "with_next_line":
-                    current_note = line
+                if line.note_invoicing_mode == "with_next_line" or previous_is_pending:
+                    # Either the note documents the line below it, or it sits
+                    # at the top of the contract or right under a section header
+                    pending |= line
+                    previous_is_pending = True
+                elif previous in lines2invoice:
+                    lines2invoice |= line
             elif line.is_recurring_note or not line.display_type:
                 if line._can_be_invoiced(date_ref):
-                    if current_section:
-                        lines2invoice |= current_section
-                        current_section = False
-                    if current_note:
-                        lines2invoice |= current_note
-                    lines2invoice |= line
-                    current_note = False
+                    lines2invoice |= pending | line
+                    pending = self.env["contract.line"]
+                previous_is_pending = False
             previous = line
         return lines2invoice.sorted()
 
