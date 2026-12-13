@@ -13,6 +13,7 @@
         "security/ir.model.access.csv",
         "security/contract_security.xml",
         "views/contract.xml",
+        "views/contract_discount.xml",
         "views/res_partner_view.xml",
     ],
     "license": "AGPL-3",
