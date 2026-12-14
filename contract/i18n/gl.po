@@ -9,18 +9,19 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-21 18:22+0000\n"
-"PO-Revision-Date: 2019-02-04 18:50+0000\n"
-"Last-Translator: Marta Vázquez Rodríguez <vazrodmar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: contract
 #: model:mail.template,body_html:contract.email_contract_template
+#, fuzzy
 msgid ""
 "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
 "serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
@@ -98,18 +99,98 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
+"serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
+"                <p>Ola <t t-out=\"object.partner_id.name or '' \"/>,</p>\n"
+"                <p>Creouse un novo contrato: </p>\n"
+"\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: "
+"30px;\">\n"
+"                    &amp;nbsp;&amp;nbsp;<strong>REFERENCIAS</strong><br/>\n"
+"                    &amp;nbsp;&amp;nbsp;Contrato: <strong t-"
+"out=\"object.name\"/><br/>\n"
+"                    <t t-if=\"object.date_start\">\n"
+"                        &amp;nbsp;&amp;nbsp;Data de inicio do contrato: <t t-"
+"out=\"object.date_start or ''\"/><br/>\n"
+"                    </t>\n"
+"\n"
+"                    <t t-if=\"object.user_id\">\n"
+"                    <t t-if=\"object.user_id.email\">\n"
+"                            &amp;nbsp;&amp;nbsp;O seu contacto: <a t-att-"
+"href=\"'mailto:%s?subject=Contract %s' % (object.user_id.email, object.name)"
+"\" t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                    <t t-else=\"\">\n"
+"                            &amp;nbsp;&amp;nbsp;O seu contacto: <t t-"
+"out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                </t>\n"
+"                </p>\n"
+"\n"
+"                <br/>\n"
+"                <p>Se ten algunha dúbida, non dubide en contactarnos.</p>\n"
+"                <p>Grazas por escoller <t t-out=\"object.company_id.name or "
+"'us'\"/>!</p>\n"
+"                <br/>\n"
+"                <br/>\n"
+"                <div style=\"width: 375px; margin: 0px; padding: 0px; "
+"background-color: #8E0000; border-top-left-radius: 5px 5px; border-top-right-"
+"radius: 5px 5px; background-repeat: repeat no-repeat;\">\n"
+"                    <h3 style=\"margin: 0px; padding: 2px 14px; font-size: "
+"12px; color: #DDD;\">\n"
+"                        <strong style=\"text-transform:uppercase;\" t-"
+"out=\"object.company_id.name\"/>\n"
+"                    </h3>\n"
+"                </div>\n"
+"                <div style=\"width: 347px; margin: 0px; padding: 5px 14px; "
+"line-height: 16px; background-color: #F2F2F2;\">\n"
+"                    <span style=\"color: #222; margin-bottom: 5px; display: "
+"block; \">\n"
+"                        <address t-field=\"object.company_id.sudo()"
+".partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, "
+"&quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], "
+"&quot;no_marker&quot;: True}\"/>\n"
+"                    </span>\n"
+"                    <t t-if=\"object.company_id.phone\">\n"
+"                        <div style=\"margin-top: 0px; margin-right: 0px; "
+"margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; "
+"padding-bottom: 0px; padding-left: 0px; \">\n"
+"                            Teléfono: <t t-out=\"object.company_id.phone\"/>"
+"\n"
+"                        </div>\n"
+"                    </t>\n"
+"                    <t t-if=\"object.company_id.website\">\n"
+"                        <div>\n"
+"                            Web: <a t-att-href=\"object.company_id.website\" "
+"t-out=\"object.company_id.website\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                </div>\n"
+"                <br/>\n"
+"                <a t-att-href=\"'%s/my/contracts/%s?access_token=%s' % "
+"(object.get_base_url(), object.id, object.access_token)\" target=\"_blank\" "
+"style=\"background-color:#875A7B;padding: 8px 16px 8px 16px; text-"
+"decoration: none; color: #fff; border-radius: 5px; font-size:13px;\">Ver "
+"contrato</a>\n"
+"            </div>\n"
+"        "
 
 #. module: contract
 #: model:mail.template,body_html:contract.mail_template_contract_modification
+#, fuzzy
 msgid ""
 "<p>Hello</p>\n"
 "            <p>We have modifications on the contract that we want to notify "
 "you.</p>\n"
 "        "
 msgstr ""
+"<p>Ola,</p>\n"
+"            <p>Notificámoslle que hai novas modificacións no contrato.</p>\n"
+"        "
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_manually_create_invoice_form_view
+#, fuzzy
 msgid ""
 "<span invisible=\"contract_to_invoice_count &gt; 1\">\n"
 "                                contract to invoice\n"
@@ -119,6 +200,13 @@ msgid ""
 "                                contracts to invoice\n"
 "                            </span>"
 msgstr ""
+"<span invisible=\"contract_to_invoice_count &gt; 1\">\n"
+"                                contrato a facturar\n"
+"                            </span>\n"
+"                            <span invisible=\"contract_to_invoice_count "
+"&lt;= 1\">\n"
+"                                contratos a facturar\n"
+"                            </span>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -128,6 +216,7 @@ msgstr "<strong>Total</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid ""
 "<strong>#END#</strong>\n"
 "                                    : End date\n"
@@ -135,6 +224,11 @@ msgid ""
 "                                    the\n"
 "                                    invoiced period"
 msgstr ""
+"<strong>#END#</strong>\n"
+"                                    : Data\n"
+"                                    final\n"
+"                                    do\n"
+"                                    período facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
@@ -143,6 +237,7 @@ msgstr "<strong>#END#</strong>: Data fin do periodo facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid ""
 "<strong>#INVOICEMONTHNAME#</strong>\n"
 "                                    : Invoice month name\n"
@@ -150,16 +245,22 @@ msgid ""
 "                                    the\n"
 "                                    invoiced period"
 msgstr ""
+"<strong>#INVOICEMONTHNAME#</strong>\n"
+"                                    : Nome do mes\n"
+"                                    do\n"
+"                                    período facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid ""
 "<strong>#INVOICEMONTHNAME#</strong>: Invoice month name of the invoiced "
 "period"
-msgstr ""
+msgstr "<strong>#INVOICEMONTHNAME#</strong>: Nome do mes do período facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid ""
 "<strong>#START#</strong>\n"
 "                                    : Start\n"
@@ -167,13 +268,21 @@ msgid ""
 "                                    of the\n"
 "                                    invoiced period"
 msgstr ""
+"<strong>#START#</strong>:\n"
+"                                    : Data\n"
+"                                    de inicio\n"
+"                                    do\n"
+"                                    período facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid ""
 "<strong>#START#</strong>: Start date of the\n"
 "                                        invoiced period"
 msgstr ""
+"<strong>#START#</strong>: Data de inicio do\n"
+"                                        período facturado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -182,8 +291,9 @@ msgstr "<strong>Contrato: </strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "<strong>Customer:</strong>"
-msgstr ""
+msgstr "<strong>Cliente:</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -193,13 +303,15 @@ msgstr "<strong>Data de inicio: </strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "<strong>Date end</strong>"
-msgstr ""
+msgstr "<strong>Data de fin</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "<strong>Date of Next Invoice</strong>"
-msgstr ""
+msgstr "<strong>Data da seguinte factura</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -208,8 +320,9 @@ msgstr "<strong>Descrición</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
+#, fuzzy
 msgid "<strong>Modifications</strong>"
-msgstr ""
+msgstr "<strong>Modificacións</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -239,8 +352,9 @@ msgstr "<strong>Elementos recurrentes</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "<strong>Reference</strong>"
-msgstr ""
+msgstr "<strong>Referencia</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -249,8 +363,9 @@ msgstr "<strong>Responsable: </strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "<strong>Responsible:</strong>"
-msgstr ""
+msgstr "<strong>Responsable</strong>"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
@@ -264,95 +379,112 @@ msgstr "<strong>Prezo unidade</strong>"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__active
 #: model:ir.model.fields,field_description:contract.field_contract_line__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid "Add a line"
-msgstr ""
+msgstr "Engadir unha liña"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid "Add a note"
-msgstr ""
+msgstr "Engadir unha nota"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid "Add a section"
-msgstr ""
+msgstr "Engadir unha sección"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "April"
-msgstr ""
+msgstr "Abril"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
+#, fuzzy
 msgid "Associated Partner"
-msgstr ""
+msgstr "Contacto asociado"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "August"
-msgstr ""
+msgstr "Agosto"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__automatic_price
@@ -363,34 +495,43 @@ msgstr "¿Prezo automático?"
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_manually_create_invoice_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_merge_view_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__is_canceled
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__is_canceled
+#, fuzzy
 msgid "Canceled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "Cannot compute total value for contract line '%s': no end date is set."
 msgstr ""
+"Non se pode calcular o valor total da liña do contrato '%s': non se "
+"estableceu unha data de fin."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__product_uom_category_id
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__product_uom_category_id
+#, fuzzy
 msgid "Category"
-msgstr ""
+msgstr "Categoría"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__line_recurrence
 #: model:ir.model.fields,help:contract.field_contract_template__line_recurrence
+#, fuzzy
 msgid ""
 "Check this if you want to control recurrence at the line level instead of "
 "for the whole contract."
 msgstr ""
+"Marque esta opción se desexa controlar a recorrencia a nivel de liña en "
+"lugar de para todo o contrato."
 
 #. module: contract
 #: model_terms:ir.actions.act_window,help:contract.contract_template_action
@@ -405,19 +546,22 @@ msgstr "Pulse para crear un contrato novo."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_tag__color
+#, fuzzy
 msgid "Color Index"
-msgstr ""
+msgstr "Índice de cores"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__commercial_partner_id
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
+#, fuzzy
 msgid "Commercial Entity"
-msgstr ""
+msgstr "Entidade comercial"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "Communication"
-msgstr ""
+msgstr "Comunicación"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__company_id
@@ -437,8 +581,9 @@ msgstr "Compoñer correo electrónico"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_merge_view_form
+#, fuzzy
 msgid "Confirm?"
-msgstr ""
+msgstr "Confirmar?"
 
 #. module: contract
 #: model:ir.model,name:contract.model_res_partner
@@ -460,13 +605,15 @@ msgstr "Contrato"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
+#, fuzzy
 msgid "Contract #"
-msgstr ""
+msgstr "Contrato #"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "Contract -"
-msgstr ""
+msgstr "Contrato -"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_line
@@ -477,8 +624,9 @@ msgstr "Líneas de contrato"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_manually_create_invoice_form_view
+#, fuzzy
 msgid "Contract Manually Create Invoice"
-msgstr ""
+msgstr "Crear factura manualmente do contrato"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_manually_create_invoice
@@ -488,13 +636,15 @@ msgstr "Líneas de contrato"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_modification
+#, fuzzy
 msgid "Contract Modification"
-msgstr ""
+msgstr "Modificación do contrato"
 
 #. module: contract
 #: model:mail.template,name:contract.mail_template_contract_modification
+#, fuzzy
 msgid "Contract Modification Template"
-msgstr ""
+msgstr "Modificación do modelo do contrato"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
@@ -505,13 +655,15 @@ msgstr "Tipos de contrato"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_recurring_mixin
+#, fuzzy
 msgid "Contract Recurring Mixin"
-msgstr ""
+msgstr "Mixin de contratos recorrentes"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_form_view
+#, fuzzy
 msgid "Contract Start & End Dates"
-msgstr ""
+msgstr "Datas de inicio e fin do contrato"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_tag
@@ -571,8 +723,9 @@ msgstr "Tipos de contrato"
 #: model:ir.model.fields,help:contract.field_contract_recurring_mixin__date_start
 #: model:ir.model.fields,help:contract.field_contract_template__date_start
 #: model:ir.model.fields,help:contract.field_contract_template_line__date_start
+#, fuzzy
 msgid "Contract activation date (first recurrence starts here)"
-msgstr ""
+msgstr "Data de activación do contrato (a primeira recorrencia comeza aquí)"
 
 #. module: contract
 #. odoo-python
@@ -589,25 +742,29 @@ msgstr "Líneas de contrato"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__contract_line_fixed_ids
+#, fuzzy
 msgid "Contract lines (fixed)"
-msgstr ""
+msgstr "Liñas de contrato (fixas)"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
+#, fuzzy
 msgid "Contract manually invoiced: %(invoice_link)s"
-msgstr ""
+msgstr "Contrato facturado manualmente: %(invoice_link)s"
 
 #. module: contract
 #: model:mail.message.subtype,name:contract.mail_message_subtype_contract_modification
+#, fuzzy
 msgid "Contract modifications"
-msgstr ""
+msgstr "Modificacións do contrato"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
+#, fuzzy
 msgid "Contract start"
-msgstr ""
+msgstr "Inicio do contrato"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_template__contract_line_ids
@@ -636,10 +793,13 @@ msgstr "Líneas de contrato"
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__product_uom_category_id
 #: model:ir.model.fields,help:contract.field_contract_template_line__product_uom_category_id
+#, fuzzy
 msgid ""
 "Conversion between Units of Measure can only occur if they belong to the "
 "same category. The conversion will be made based on the ratios."
 msgstr ""
+"A conversión entre unidades de medida só pode producirse se pertencen á "
+"mesma categoría. A conversión basearase nos factores establecidos."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__create_invoice_visibility
@@ -693,8 +853,9 @@ msgstr "Recorrencia"
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_template.py:0
+#, fuzzy
 msgid "Currency should be same for the Journal and the Pricelist in a Contract"
-msgstr ""
+msgstr "A moeda debe ser a mesma para o diario e a tarifa nun contrato"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__note_invoicing_mode__custom
@@ -713,13 +874,15 @@ msgstr "Cliente"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.action_customer_contract_lines
+#, fuzzy
 msgid "Customer Contract Lines"
-msgstr ""
+msgstr "Liñas de contrato de clientes"
 
 #. module: contract
 #: model:ir.ui.menu,name:contract.menu_customer_contract_line_report
+#, fuzzy
 msgid "Customer Contract lines"
-msgstr ""
+msgstr "Liñas de contrato de clientes"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.action_customer_contract
@@ -729,8 +892,9 @@ msgstr "Contratos de cliente"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: contract
 #. odoo-python
@@ -740,8 +904,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
 #: model_terms:ir.ui.view,arch_db:contract.report_contract_document
 #: model_terms:ir.ui.view,arch_db:contract.template_contract_modification
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__date_end
@@ -765,8 +930,9 @@ msgstr "Data de inicio"
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
 #: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
+#, fuzzy
 msgid "Date end"
-msgstr ""
+msgstr "Data de fin"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__recurring_next_date
@@ -779,13 +945,15 @@ msgstr "Próxima data de factura"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "Date of next invoice"
-msgstr ""
+msgstr "Data da seguinte factura"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
+#, fuzzy
 msgid "Date start"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__daily
@@ -799,20 +967,23 @@ msgstr "Día(s)"
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "December"
-msgstr ""
+msgstr "Decembro"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__sequence
 #: model:ir.model.fields,help:contract.field_contract_template_line__sequence
+#, fuzzy
 msgid "Defines line ordering in the contract."
-msgstr ""
+msgstr "Define a orde das liñas no contrato."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__generation_type
 #: model:ir.model.fields,help:contract.field_contract_template__generation_type
+#, fuzzy
 msgid "Defines what document is automatically generated by the cron."
-msgstr ""
+msgstr "Define que documento se xera automaticamente polo cron."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__name
@@ -841,8 +1012,9 @@ msgstr "O desconto debería de ser menor ou igual a 100"
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__discount
 #: model:ir.model.fields,help:contract.field_contract_template_line__discount
+#, fuzzy
 msgid "Discount to apply on generated invoices. Must be ≤ 100."
-msgstr ""
+msgstr "Desconto que se aplica nas facturas xeradas. Debe ser ≤ 100."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__display_name
@@ -865,27 +1037,33 @@ msgstr "Nome amosado"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: contract
 #: model:mail.template,name:contract.email_contract_template
+#, fuzzy
 msgid "Email Contract Template"
-msgstr ""
+msgstr "Modelo de correo electrónico de contrato"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/wizards/contract_manually_create_invoice.py:0
+#, fuzzy
 msgid ""
 "Failed to process the contract %(name)s [id: %(id)s]:\n"
 "%(ue)s"
 msgstr ""
+"Erro ao procesar o contrato %(name)s [id: %(id)s]:\n"
+"%(ue)s"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "February"
-msgstr ""
+msgstr "Febreiro"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
@@ -894,23 +1072,27 @@ msgstr "Rematado"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__fiscal_position_id
+#, fuzzy
 msgid "Fiscal Position"
-msgstr ""
+msgstr "Posición fiscal"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: contract
 #: model:ir.actions.server,name:contract.contract_cron_for_invoice_ir_actions_server
@@ -920,8 +1102,9 @@ msgstr "Xerar facturas recorrentes desde os contratos"
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__generation_type
 #: model:ir.model.fields,field_description:contract.field_contract_template__generation_type
+#, fuzzy
 msgid "Generation Type"
-msgstr ""
+msgstr "Tipo de xeración"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__group_id
@@ -937,8 +1120,9 @@ msgstr "Agrupar por..."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__id
@@ -954,37 +1138,45 @@ msgstr "ID"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__automatic_price
 #: model:ir.model.fields,help:contract.field_contract_template_line__automatic_price
+#, fuzzy
 msgid ""
 "If checked, the price will be taken from the pricelist. Otherwise, it must "
 "be set manually."
 msgstr ""
+"Se se marca, o prezo tomarase da tarifa. Se non, debe establecerse "
+"manualmente."
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
+#, fuzzy
 msgid "In progress"
-msgstr ""
+msgstr "En curso"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__generation_type__invoice
@@ -1016,8 +1208,9 @@ msgstr "Factura"
 
 #. module: contract
 #: model:mail.message.subtype,name:contract.mail_message_subtype_invoice_created
+#, fuzzy
 msgid "Invoice created"
-msgstr ""
+msgstr "Factura creada"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__recurring_interval
@@ -1038,8 +1231,9 @@ msgstr "Facturas"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid "Invoicing"
-msgstr ""
+msgstr "Facturación"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__invoice_partner_id
@@ -1068,14 +1262,16 @@ msgstr "Tipo de facturación"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "January"
-msgstr ""
+msgstr "Xaneiro"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__journal_id
@@ -1086,20 +1282,23 @@ msgstr "Diario"
 
 #. module: contract
 #: model:ir.model,name:contract.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "July"
-msgstr ""
+msgstr "Xullo"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "June"
-msgstr ""
+msgstr "Xuño"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__last_date_invoiced
@@ -1143,13 +1342,15 @@ msgstr "Lenda (para os marcadores dentro da descrición das liñas de factura)"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__manual_currency_id
+#, fuzzy
 msgid "Manual Currency"
-msgstr ""
+msgstr "Divisa manual"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.purchase_contract_manually_create_invoice_act_window
@@ -1168,40 +1369,47 @@ msgstr "Contratos de vendas"
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "March"
-msgstr ""
+msgstr "Marzo"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "May"
-msgstr ""
+msgstr "Maio"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.contract_merge_action
+#, fuzzy
 msgid "Merge"
-msgstr ""
+msgstr "Fusionar"
 
 #. module: contract
 #: model:ir.model,name:contract.model_contract_merge
+#, fuzzy
 msgid "Merge contracts"
-msgstr ""
+msgstr "Fusionar contratos"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__modification_ids
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid "Modifications"
-msgstr ""
+msgstr "Modificacións"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__monthly
@@ -1223,13 +1431,15 @@ msgstr "Mes(es) último día"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__monthly_recurring
+#, fuzzy
 msgid "Monthly Recurring"
-msgstr ""
+msgstr "Recorrente mensual"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: contract
 #. odoo-python
@@ -1243,18 +1453,21 @@ msgstr "Nome"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_search_view
@@ -1267,8 +1480,9 @@ msgstr "Factura seguinte"
 #: model:ir.model.fields,field_description:contract.field_contract_recurring_mixin__next_period_date_end
 #: model:ir.model.fields,field_description:contract.field_contract_template__next_period_date_end
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__next_period_date_end
+#, fuzzy
 msgid "Next Period End"
-msgstr ""
+msgstr "Próximo fin de período"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__next_period_date_start
@@ -1276,25 +1490,29 @@ msgstr ""
 #: model:ir.model.fields,field_description:contract.field_contract_recurring_mixin__next_period_date_start
 #: model:ir.model.fields,field_description:contract.field_contract_template__next_period_date_start
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__next_period_date_start
+#, fuzzy
 msgid "Next Period Start"
-msgstr ""
+msgstr "Próximo inicio de período"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view
+#, fuzzy
 msgid "Next invoice date"
-msgstr ""
+msgstr "Data da seguinte factura"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_form_view
+#, fuzzy
 msgid "Next period to invoice"
-msgstr ""
+msgstr "Próximo período a facturar"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__display_type__line_note
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__display_type__line_note
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_line_form_view
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__note_invoicing_mode
@@ -1305,19 +1523,22 @@ msgstr "Tipo de facturación"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__note
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "November"
-msgstr ""
+msgstr "Novembro"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__recurring_invoicing_offset
@@ -1325,31 +1546,38 @@ msgstr ""
 #: model:ir.model.fields,help:contract.field_contract_recurring_mixin__recurring_invoicing_offset
 #: model:ir.model.fields,help:contract.field_contract_template__recurring_invoicing_offset
 #: model:ir.model.fields,help:contract.field_contract_template_line__recurring_invoicing_offset
+#, fuzzy
 msgid ""
 "Number of days to offset the invoice from the period end date (in post-paid "
 "mode) or start date (in pre-paid mode)."
 msgstr ""
+"Número de días para compensar a factura desde a data de finalización do "
+"período (no modo pospago) ou a data de inicio (no modo prepago)."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "October"
-msgstr ""
+msgstr "Outubro"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__date_end
@@ -1357,14 +1585,16 @@ msgstr ""
 #: model:ir.model.fields,help:contract.field_contract_recurring_mixin__date_end
 #: model:ir.model.fields,help:contract.field_contract_template__date_end
 #: model:ir.model.fields,help:contract.field_contract_template_line__date_end
+#, fuzzy
 msgid "Optional contract termination date (limits recurrence)"
-msgstr ""
+msgstr "Data de finalización do contrato opcional (limita a recorrencia)"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
+#, fuzzy
 msgid "Other Information"
-msgstr ""
+msgstr "Outra información"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__partner_id
@@ -1377,26 +1607,30 @@ msgstr "Empresa"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__payment_term_id
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
+#, fuzzy
 msgid ""
 "Please define a %(contract_type)s journal for the company '%(company)s'."
-msgstr ""
+msgstr "Defina un diario %(contract_type)s para a empresa '%(company)s'."
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/wizards/merge.py:0
+#, fuzzy
 msgid "Please select at least 2 contracts to merge"
-msgstr ""
+msgstr "Seleccione polo menos 2 contratos para fusionar"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_invoicing_type__post-paid
@@ -1418,13 +1652,15 @@ msgstr "Pre-pago"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid "Preview"
-msgstr ""
+msgstr "Vista previa"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+#, fuzzy
 msgid "Price unit"
-msgstr ""
+msgstr "Prezo unitario"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__pricelist_id
@@ -1436,8 +1672,9 @@ msgstr "Lista de prezos"
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__pricelist_id_domain
 #: model:ir.model.fields,field_description:contract.field_contract_template__pricelist_id_domain
+#, fuzzy
 msgid "Pricelist Id Domain"
-msgstr ""
+msgstr "Dominio do ID da tarifa"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__product_id
@@ -1455,8 +1692,9 @@ msgstr "Contratos de compras"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid "Put some note here..."
-msgstr ""
+msgstr "Escriba aquí algunha nota..."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__quantity
@@ -1471,13 +1709,15 @@ msgstr "Cantidade"
 #: model:ir.model.fields.selection,name:contract.selection__contract_recurring_mixin__recurring_rule_type__quarterly
 #: model:ir.model.fields.selection,name:contract.selection__contract_template__recurring_rule_type__quarterly
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__recurring_rule_type__quarterly
+#, fuzzy
 msgid "Quarter(s)"
-msgstr ""
+msgstr "Trimestre/s"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__recurring_rule_type
@@ -1493,8 +1733,9 @@ msgstr "Recorrencia"
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__line_recurrence
 #: model:ir.model.fields,field_description:contract.field_contract_template__line_recurrence
+#, fuzzy
 msgid "Recurrence at line level?"
-msgstr ""
+msgstr "Recorrencia a nivel de liña?"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
@@ -1504,13 +1745,15 @@ msgstr "Facturas recorrentes"
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__is_recurring_note
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__is_recurring_note
+#, fuzzy
 msgid "Recurring Note"
-msgstr ""
+msgstr "Nota recorrente"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
+#, fuzzy
 msgid "Recurring Type"
-msgstr ""
+msgstr "Tipo de recorrencia"
 
 #. module: contract
 #. odoo-python
@@ -1534,8 +1777,9 @@ msgstr "Responsable"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_merge_view_form
+#, fuzzy
 msgid "Run"
-msgstr ""
+msgstr "Executar"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_res_partner__sale_contract_count
@@ -1554,14 +1798,16 @@ msgstr "Descrición"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/wizards/merge.py:0
+#, fuzzy
 msgid "Selected contracts must have the same partner"
-msgstr ""
+msgstr "Os contratos seleccionados deben ter o mesmo contacto"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__semesterly
@@ -1569,8 +1815,9 @@ msgstr ""
 #: model:ir.model.fields.selection,name:contract.selection__contract_recurring_mixin__recurring_rule_type__semesterly
 #: model:ir.model.fields.selection,name:contract.selection__contract_template__recurring_rule_type__semesterly
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__recurring_rule_type__semesterly
+#, fuzzy
 msgid "Semester(s)"
-msgstr ""
+msgstr "Semestre/s"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
@@ -1579,14 +1826,16 @@ msgstr "Enviar por correo electrónico"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_modification__sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract_line.py:0
+#, fuzzy
 msgid "September"
-msgstr ""
+msgstr "Setembro"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__sequence
@@ -1616,10 +1865,13 @@ msgstr "Prezo específico"
 #: model:ir.model.fields,help:contract.field_contract_recurring_mixin__recurring_invoicing_type
 #: model:ir.model.fields,help:contract.field_contract_template__recurring_invoicing_type
 #: model:ir.model.fields,help:contract.field_contract_template_line__recurring_invoicing_type
+#, fuzzy
 msgid ""
 "Specify if the invoice must be generated at the beginning (pre-paid) or end "
 "(post-paid) of the period."
 msgstr ""
+"Especifique se a factura debe xerarse ao principio (prepago) ou ao final "
+"(pospago) do período."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__recurring_rule_type
@@ -1627,17 +1879,23 @@ msgstr ""
 #: model:ir.model.fields,help:contract.field_contract_recurring_mixin__recurring_rule_type
 #: model:ir.model.fields,help:contract.field_contract_template__recurring_rule_type
 #: model:ir.model.fields,help:contract.field_contract_template_line__recurring_rule_type
+#, fuzzy
 msgid "Specify interval for automatic invoice generation."
-msgstr ""
+msgstr "Especifique o intervalo para a xeración automática de facturas."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__price_subtotal
@@ -1656,13 +1914,15 @@ msgstr "Proveedor"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.action_supplier_contract_lines
+#, fuzzy
 msgid "Supplier Contract Lines"
-msgstr ""
+msgstr "Liñas de contrato de provedores"
 
 #. module: contract
 #: model:ir.ui.menu,name:contract.menu_supplier_contract_line_report
+#, fuzzy
 msgid "Supplier Contract lines"
-msgstr ""
+msgstr "Liñas de contrato de provedores"
 
 #. module: contract
 #: model:ir.actions.act_window,name:contract.action_supplier_contract
@@ -1672,32 +1932,38 @@ msgstr "Contratos do proveedor"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__tag_ids
+#, fuzzy
 msgid "Tags"
-msgstr ""
+msgstr "Etiquetas"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__display_type
 #: model:ir.model.fields,help:contract.field_contract_template_line__display_type
+#, fuzzy
 msgid "Technical field for UX purposes."
-msgstr ""
+msgstr "Campo técnico para fins de UX."
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__date
+#, fuzzy
 msgid ""
 "This is the date the contract is taken into account         (e.g.: signature "
 "date)"
 msgstr ""
+"Esta é a data na que se ten en conta o contrato (p. ex.: data de sinatura)"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_report_tree_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_line_tree_view
+#, fuzzy
 msgid "Total Monthly Recurring"
-msgstr ""
+msgstr "Total recorrente mensual"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_line__price_unit
@@ -1718,13 +1984,15 @@ msgstr "NIF:"
 
 #. module: contract
 #: model:ir.model.fields,field_description:contract.field_contract_contract__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__weekly
@@ -1738,25 +2006,29 @@ msgstr "Semana(s)"
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_line__note_invoicing_mode
 #: model:ir.model.fields,help:contract.field_contract_template_line__note_invoicing_mode
+#, fuzzy
 msgid "When to invoice this note line relative to others."
-msgstr ""
+msgstr "Cando facturar esta liña de nota respecto das demais."
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__note_invoicing_mode__with_next_line
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__note_invoicing_mode__with_next_line
+#, fuzzy
 msgid "With next line"
-msgstr ""
+msgstr "Coa liña seguinte"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_line__note_invoicing_mode__with_previous_line
 #: model:ir.model.fields.selection,name:contract.selection__contract_template_line__note_invoicing_mode__with_previous_line
+#, fuzzy
 msgid "With previous line"
-msgstr ""
+msgstr "Coa liña anterior"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.view_res_partner_filter
+#, fuzzy
 msgid "With running contracts"
-msgstr ""
+msgstr "Con contratos vixentes"
 
 #. module: contract
 #: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__yearly
@@ -1814,10 +2086,13 @@ msgstr ""
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
+#, fuzzy
 msgid ""
 "You cannot disable the 'Recurrence at line level' option if there are "
 "already invoices generated for this contract."
 msgstr ""
+"Non pode desactivar a opción «Recorrencia a nivel de liña» se xa hai "
+"facturas xeradas para este contrato."
 
 #. module: contract
 #. odoo-python
@@ -1829,8 +2104,9 @@ msgstr "Debe fornecer unha data de próxima factura para o contrato '%s'"
 #. module: contract
 #. odoo-python
 #: code:addons/contract/models/contract.py:0
+#, fuzzy
 msgid "by contract"
-msgstr ""
+msgstr "polo contrato"
 
 #. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
@@ -1841,15 +2117,19 @@ msgstr "Contratos de vendas"
 
 #. module: contract
 #: model:mail.template,subject:contract.email_contract_template
+#, fuzzy
 msgid "{{ object.company_id.name }} Contract (Ref {{ object.name or 'n/a' }})"
-msgstr ""
+msgstr "{{ object.company_id.name }} Contrato (Ref {{ object.name or 'n/a' }})"
 
 #. module: contract
 #: model:mail.template,subject:contract.mail_template_contract_modification
+#, fuzzy
 msgid ""
 "{{ object.company_id.name }} Contract (Ref {{ object.name or 'n/a' }}) - "
 "Modifications"
 msgstr ""
+"{{ object.company_id.name }} Contrato (Ref {{ object.name or 'n/a' }}) - "
+"Modificacións"
 
 #, fuzzy
 #~ msgid "Old Contract"
