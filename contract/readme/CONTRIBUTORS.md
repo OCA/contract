@@ -10,6 +10,8 @@
 
 - Guillaume Vandamme \<<guillaume.vandamme@acsone.eu>\>
 
+- Tobias Zehntner \<<tobias.zehntner@acsone.eu>\>
+
 - Raphaël Reverdy \<<raphael.reverdy@akretion.com>\>
 
 - [Tecnativa](https://www.tecnativa.com):

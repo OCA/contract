@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ========================
 Product Contract Section
 ========================
@@ -17,7 +13,7 @@ Product Contract Section
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fcontract-lightgray.png?logo=github
@@ -39,9 +35,10 @@ Product Contract Section
 - This module propagates the sale order's section and note lines to the
   generated contract:
 
-  - each display line is attached to the contract(s) of the product
-    lines placed beneath it,
-  - a section shared by several contracts is repeated in each of them,
+  - a section is attached to the contract(s) of the product lines it
+    spans, and is repeated in each of them when it is shared,
+  - a note is attached to the contract of the product line it documents,
+    whether that line sits above or below it,
   - the original ordering is preserved.
 
 **Table of contents**
@@ -85,7 +82,9 @@ Usage
   - a section appears on the contract of each product it spans (up to
     the next section), so a section shared by several contracts is
     repeated in each,
-  - a note appears on the contract of the product line above it.
+  - a note appears on the contract of the nearest product line of its
+    section, looked up above the note first and below it otherwise, and
+    is set to be invoiced with that line.
 
 - When upselling or downselling an existing contract from a new sale
   order:

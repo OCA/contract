@@ -110,9 +110,14 @@
                                 widget="product_label_section_and_note_field_o2m"
                                 context="{'default_contract_type': contract_type, 'default_recurring_rule_type': recurring_rule_type, 'default_recurring_invoicing_type': recurring_invoicing_type, 'default_recurring_interval': recurring_interval, 'default_date_start': date_start, 'default_recurring_next_date': recurring_next_date}"
                             >
+                                <!-- open_form_view: the section and note widget
+                                     collapses every column but the description on
+                                     display lines, so the only way to reach a note's
+                                     invoicing mode is the line form. -->
                                 <list
                                     decoration-info="create_invoice_visibility"
                                     editable="bottom"
+                                    open_form_view="1"
                                 >
                                     <control>
                                         <create string="Add a line" />

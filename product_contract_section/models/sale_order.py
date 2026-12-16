@@ -20,8 +20,10 @@ class SaleOrder(models.Model):
         Base ``product_contract`` only creates contract lines for order lines
         whose product is a contract, so sections and notes are dropped. Here we
         recreate them on the relevant contract(s), keeping the order's sequence
-        so the layout is preserved. Sections follow the products they span and
-        notes follow the line they are attached to (previous or next).
+        so the layout is preserved. Sections follow the products they span, and
+        notes follow the line they are attached to, above them or below them,
+        with the matching ``note_invoicing_mode`` so the contract's invoices
+        keep the note next to that line too.
 
         Upsell/downsell orders add lines to an existing contract that may
         already carry the display line, so it is only created when the contract
@@ -33,10 +35,13 @@ class SaleOrder(models.Model):
         for position, line in enumerate(order_lines):
             if not line.display_type:
                 continue
-            contracts = line._get_display_line_contracts(order_lines, position)
+            contracts, note_invoicing_mode = line._get_display_line_contracts(
+                order_lines, position
+            )
             for contract in contracts:
                 if line._contract_already_has_display_line(contract):
                     continue
-                contract_line_model.create(
-                    line._prepare_contract_line_section_values(contract)
-                )
+                values = line._prepare_contract_line_section_values(contract)
+                if note_invoicing_mode:
+                    values["note_invoicing_mode"] = note_invoicing_mode
+                contract_line_model.create(values)

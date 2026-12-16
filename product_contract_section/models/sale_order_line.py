@@ -8,18 +8,23 @@ class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
     def _get_display_line_contracts(self, order_lines, position):
-        """Return the contracts a section/note line must be propagated to.
+        """Return the contracts a section/note line must be propagated to, and
+        the note invoicing mode to apply when the line is a note.
 
         - A section spans the product lines up to the next section and is
           propagated to every contract having products in that span, so a
           section shared by several contracts is repeated in each of them.
-        - A note belongs to the product line above it and is propagated to
-          that line's contract.
+        - A note belongs to the nearest product line of its section, looked up
+          above it first and below it otherwise, and is invoiced along with
+          that line.
         """
         self.ensure_one()
         if self.display_type == "line_section":
-            return self._get_section_span_contracts(order_lines[position + 1 :])
-        return self._get_note_contract(reversed(order_lines[:position]))
+            return self._get_section_span_contracts(order_lines[position + 1 :]), None
+        contract = self._get_note_contract(reversed(order_lines[:position]))
+        if contract:
+            return contract, "with_previous_line"
+        return self._get_note_contract(order_lines[position + 1 :]), "with_next_line"
 
     def _get_section_span_contracts(self, following_lines):
         self.ensure_one()
@@ -34,11 +39,18 @@ class SaleOrderLine(models.Model):
         return contracts
 
     def _get_note_contract(self, candidate_lines):
-        """Return the contract of the nearest adjacent product line, if any."""
+        """Return the contract of the nearest product line in ``candidate_lines``.
+
+        Other notes are skipped so that several consecutive notes all attach to
+        the same product line. The search stops at a section boundary, as a
+        note never belongs to a neighbouring section.
+        """
         self.ensure_one()
         for line in candidate_lines:
-            if line.display_type:
+            if line.display_type == "line_section":
                 break
+            if line.display_type == "line_note":
+                continue
             return line.contract_id
         return self.env["contract.contract"]
 
