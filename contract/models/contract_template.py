@@ -135,3 +135,15 @@ class ContractTemplate(models.Model):
             and self.journal_id.currency_id != self.pricelist_id.currency_id
         ):
             self.pricelist_id = None
+
+    @api.depends("line_recurrence", "contract_line_ids.next_period_date_start")
+    def _compute_next_period_date_start(self):
+        res = super()._compute_next_period_date_start()
+        for rec in self:
+            if rec.line_recurrence:
+                line_next_dates = rec.contract_line_ids.mapped("next_period_date_start")
+                if line_next_dates:
+                    rec.next_period_date_start = min(line_next_dates)
+                else:
+                    rec.next_period_date_start = False
+        return res
