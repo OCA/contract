@@ -1,0 +1,2 @@
+- Bilel Jouini <bilel.jouini@acsone.eu> (ACSONE SA/NV)
+- Alexis Anthonissen <alexis.anthonissen@acsone.eu> (ACSONE SA/NV)
