@@ -22,7 +22,9 @@ class ContractLine(models.Model):
             purchase_line_vals["order_id"] = order_id.id
         return purchase_line_vals
 
-    def _prepare_purchase_line(self, order_id=False, purchase_values=False, date_ref=False):
+    def _prepare_purchase_line(
+        self, order_id=False, purchase_values=False, date_ref=False
+    ):
         self.ensure_one()
         dates = self._get_period_to_invoice(
             self.last_date_invoiced, self.recurring_next_date

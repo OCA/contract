@@ -15,11 +15,15 @@ class ContractAbstractContract(models.AbstractModel):
             default_type = self.env.context.get("default_contract_type")
             if default_type == "sale":
                 res["generation_type"]["selection"] = [
-                    opt for opt in res["generation_type"]["selection"] if opt[0] != "purchase"
+                    opt
+                    for opt in res["generation_type"]["selection"]
+                    if opt[0] != "purchase"
                 ]
             elif default_type == "purchase":
                 res["generation_type"]["selection"] = [
-                    opt for opt in res["generation_type"]["selection"] if opt[0] != "sale"
+                    opt
+                    for opt in res["generation_type"]["selection"]
+                    if opt[0] != "sale"
                 ]
         return res
 
@@ -35,6 +39,10 @@ class ContractAbstractContract(models.AbstractModel):
     def _check_contract_type_generation_type(self):
         for rec in self:
             if rec.contract_type == "purchase" and rec.generation_type == "sale":
-                raise ValidationError(_("For a purchase contract, Generation Type cannot be 'sale'."))
+                raise ValidationError(
+                    _("For a purchase contract, Generation Type cannot be 'sale'.")
+                )
             if rec.contract_type == "sale" and rec.generation_type == "purchase":
-                raise ValidationError(_("For a sale contract, Generation Type cannot be 'purchase'."))
+                raise ValidationError(
+                    _("For a sale contract, Generation Type cannot be 'purchase'.")
+                )

@@ -42,8 +42,12 @@ class ContractContract(models.Model):
 
     def action_show_purchases(self):
         self.ensure_one()
-        tree_view = self.env.ref("purchase.purchase_order_kpis_tree", raise_if_not_found=False)
-        form_view = self.env.ref("purchase.purchase_order_form", raise_if_not_found=False)
+        tree_view = self.env.ref(
+            "purchase.purchase_order_kpis_tree", raise_if_not_found=False
+        )
+        form_view = self.env.ref(
+            "purchase.purchase_order_form", raise_if_not_found=False
+        )
         action = {
             "type": "ir.actions.act_window",
             "name": _("Purchase Orders"),
