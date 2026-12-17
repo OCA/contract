@@ -147,3 +147,11 @@ class ContractTemplate(models.Model):
                 else:
                     rec.next_period_date_start = False
         return res
+
+    def _get_fields_contract_update(self):
+        excluded = {"date_start", "date_end"}
+        return (
+            (name, field)
+            for name, field in self._fields.items()
+            if name not in excluded
+        )
