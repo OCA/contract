@@ -264,7 +264,7 @@ class ContractContract(models.Model):
         contract_template_id = self.contract_template_id
         if not contract_template_id:
             return
-        for field_name, field in contract_template_id._fields.items():
+        for field_name, field in contract_template_id._get_fields_contract_update():
             if field.name == "contract_line_ids":
                 lines = self._convert_contract_lines(contract_template_id)
                 self.contract_line_ids += lines

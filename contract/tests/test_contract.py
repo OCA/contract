@@ -1792,3 +1792,27 @@ class TestContract(TestContractBase):
             self.acct_line._insert_markers(start, False),
             f"{start.strftime(date_format)} -  (January)",
         )
+
+    def test_recurring_next_date_on_empty_contract(self):
+        """Test that an empty contract based on line recurrence has no
+        recurring_next_date."""
+        contract = self.env["contract.contract"].create(
+            {
+                "name": "Contract",
+                "partner_id": self.partner.id,
+                "line_recurrence": True,
+            }
+        )
+        self.assertFalse(contract.recurring_next_date)
+        contract.line_recurrence = False
+        self.assertEqual(contract.recurring_next_date, contract.date_start)
+        contract.line_recurrence = True
+        self.assertFalse(contract.recurring_next_date)
+
+    def test_contract_onchange_contract_template_id(self):
+        """Test that _onchange_contract_template_id does not update date_start."""
+        self.template.date_start = "2026-01-01"
+        self.contract.date_start = self.today
+        self.contract.contract_template_id = self.template
+        self.contract._onchange_contract_template_id()
+        self.assertNotEqual(self.template.date_start, self.contract.date_start)
