@@ -5,7 +5,7 @@
     "name": "Contract Sale/Purchase Generation Integration",
     "version": "16.0.1.0.0",
     "category": "Contract Management",
-    "summary": "Manage generation type restrictions when both sale and purchase contract generation are installed",
+    "summary": "Manage generation type restrictions for sale and purchase contracts",
     "author": "Kenta Nakayama, Odoo Community Association (OCA)",
     "maintainers": ["KentakunOSS"],
     "website": "https://github.com/OCA/contract",
