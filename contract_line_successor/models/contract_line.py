@@ -673,6 +673,7 @@ class ContractLine(models.Model):
             "default_recurring_next_date": fields.Date.context_today(self),
         }
         context.update(self.env.context)
+        context["active_test"] = True
         view_id = self.env.ref(
             "contract_line_successor.contract_line_wizard_uncancel_form_view"
         ).id
@@ -693,6 +694,7 @@ class ContractLine(models.Model):
             "default_is_auto_renew": self.is_auto_renew,
         }
         context.update(self.env.context)
+        context["active_test"] = True
         view_id = self.env.ref(
             "contract_line_successor.contract_line_wizard_plan_successor_form_view"
         ).id
@@ -713,6 +715,7 @@ class ContractLine(models.Model):
             "default_date_end": self.date_end,
         }
         context.update(self.env.context)
+        context["active_test"] = True
         view_id = self.env.ref(
             "contract_line_successor.contract_line_wizard_stop_form_view"
         ).id
@@ -733,6 +736,7 @@ class ContractLine(models.Model):
             "default_is_auto_renew": self.is_auto_renew,
         }
         context.update(self.env.context)
+        context["active_test"] = True
         view_id = self.env.ref(
             "contract_line_successor.contract_line_wizard_stop_plan_successor_form_view"
         ).id
