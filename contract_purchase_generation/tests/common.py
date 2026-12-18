@@ -4,6 +4,7 @@ from freezegun import freeze_time
 
 from odoo import fields
 from odoo.tests import Form, tagged
+from odoo.tests.common import TransactionCase
 
 
 def to_date(date):
@@ -11,11 +12,12 @@ def to_date(date):
 
 
 @tagged("post_install", "-at_install")
-class ContractPurchaseCommon:
+class ContractPurchaseCommon(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        if not cls.env.company.chart_template_id:
+        # Fallback for fresh CI databases without a pre-installed Chart of Accounts
+        if not cls.env.company.chart_template_id:  # pragma: no cover
             coa = cls.env.ref("l10n_generic_coa.configurable_chart_template", False)
             if not coa:
                 coa = cls.env["account.chart.template"].search(

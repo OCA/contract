@@ -1,12 +1,11 @@
 # Copyright 2026 Kenta Nakayama
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo.tests.common import TransactionCase
 
 from .common import ContractPurchaseCommon, to_date
 
 
-class TestContractPurchase(ContractPurchaseCommon, TransactionCase):
+class TestContractPurchase(ContractPurchaseCommon):
     def test_contract(self):
         recurring_next_date = to_date("2020-02-15")
         self.assertAlmostEqual(self.contract_line.price_subtotal, 200.0)
@@ -93,7 +92,7 @@ class TestContractPurchase(ContractPurchaseCommon, TransactionCase):
         contracts = self.contract2
         for _i in range(10):
             contracts |= self.contract.copy({"generation_type": "purchase"})
-        self.env["contract.contract"]._cron_recurring_create(create_type="purchase")
+        self.env["contract.contract"].cron_recurring_create_purchase()
         order_lines = self.env["purchase.order.line"].search(
             [("contract_line_id", "in", contracts.mapped("contract_line_ids").ids)]
         )
@@ -130,7 +129,10 @@ class TestContractPurchase(ContractPurchaseCommon, TransactionCase):
             }
         )
         self.assertEqual(
-            a_contract_with_no_lines._prepare_recurring_purchases_values(), []
+            a_contract_with_no_lines._prepare_recurring_purchases_values(
+                date_ref=to_date("2020-01-15")
+            ),
+            [],
         )
 
     def test__prepare_purchase_line_vals_with_order_id(self):
