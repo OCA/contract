@@ -109,7 +109,9 @@ class ContractLine(models.Model):
             ):
                 continue
             if line.date_start and line.recurring_next_date:
-                if line.date_start > line.recurring_next_date:
+                if line.date_start > line.recurring_next_date - relativedelta(
+                    days=line.recurring_invoicing_offset
+                ):
                     raise ValidationError(
                         self.env._(
                             "You can't have a date of next invoice anterior "
@@ -143,7 +145,9 @@ class ContractLine(models.Model):
                 )
             if (
                 rec.recurring_next_date
-                and rec.recurring_next_date <= rec.last_date_invoiced
+                and rec.recurring_next_date
+                - relativedelta(days=rec.recurring_invoicing_offset)
+                <= rec.last_date_invoiced
             ):
                 raise ValidationError(
                     self.env._(
