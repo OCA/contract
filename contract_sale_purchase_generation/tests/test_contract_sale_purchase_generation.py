@@ -65,6 +65,16 @@ class TestContractSalePurchaseGeneration(TransactionCase):
         contract._onchange_contract_type_generation_type()
         self.assertEqual(contract.generation_type, "invoice")
 
+        contract.contract_type = "purchase"
+        contract.generation_type = "purchase"
+        contract._onchange_contract_type_generation_type()
+        self.assertEqual(contract.generation_type, "purchase")
+
+        contract.contract_type = "sale"
+        contract.generation_type = "sale"
+        contract._onchange_contract_type_generation_type()
+        self.assertEqual(contract.generation_type, "sale")
+
     def test_03_constraints_contract_type_generation_type(self):
         """Test validation error for incompatible contract_type/generation_type."""
         with self.assertRaises(ValidationError):

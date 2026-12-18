@@ -144,3 +144,7 @@ class TestContractPurchase(ContractPurchaseCommon):
         for line in self.contract._get_lines_to_invoice(recurring_next_date):
             line_vals = line._prepare_purchase_line_vals(dates, order)
             self.assertEqual(line_vals["order_id"], order.id)
+            purchase_line_vals = line._prepare_purchase_line(
+                date_ref=recurring_next_date, order_id=order
+            )
+            self.assertEqual(purchase_line_vals["order_id"], order.id)
