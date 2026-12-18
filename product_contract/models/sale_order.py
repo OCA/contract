@@ -34,10 +34,14 @@ class SaleOrder(models.Model):
                     lambda r: not r.contract_id and r.product_id.is_contract
                 )
                 line_to_update_contract = rec.order_line.filtered(
-                    lambda r: r.contract_id
-                    and r.product_id.is_contract
-                    and r
-                    not in r.contract_id.contract_line_ids.mapped("sale_order_line_id")
+                    lambda r: (
+                        r.contract_id
+                        and r.product_id.is_contract
+                        and r
+                        not in r.contract_id.contract_line_ids.mapped(
+                            "sale_order_line_id"
+                        )
+                    )
                 )
                 if line_to_create_contract or line_to_update_contract:
                     rec.need_contract_creation = True
@@ -74,17 +78,21 @@ class SaleOrder(models.Model):
         lines_without_contract = self.env["sale.order.line"].browse()
         for rec in self.filtered("is_contract"):
             line_to_create_contract = rec.order_line.filtered(
-                lambda r: not r.contract_id
-                and r.product_id.is_contract
-                and not r.avoid_create_contract
+                lambda r: (
+                    not r.contract_id
+                    and r.product_id.is_contract
+                    and not r.avoid_create_contract
+                )
             )
             line_to_create_contract._set_contract_line_start_date()
             line_to_update_contract = rec.order_line.filtered(
-                lambda r: r.contract_id
-                and r.product_id.is_contract
-                and not r.avoid_create_contract
-                and r
-                not in r.contract_id.contract_line_ids.mapped("sale_order_line_id")
+                lambda r: (
+                    r.contract_id
+                    and r.product_id.is_contract
+                    and not r.avoid_create_contract
+                    and r
+                    not in r.contract_id.contract_line_ids.mapped("sale_order_line_id")
+                )
             )
             contract_templates = self.env["contract.template"]
             for order_line in line_to_create_contract:
@@ -97,10 +105,12 @@ class SaleOrder(models.Model):
                 contract_templates |= contract_template
             for contract_template in contract_templates:
                 order_lines = line_to_create_contract.filtered(
-                    lambda r, template=contract_template: r.product_id.with_company(
-                        r.order_id.company_id
-                    ).property_contract_template_id
-                    == template
+                    lambda r, template=contract_template: (
+                        r.product_id.with_company(
+                            r.order_id.company_id
+                        ).property_contract_template_id
+                        == template
+                    )
                 )
                 contract = contract_model.create(
                     rec._prepare_contract_value(contract_template)
@@ -123,7 +133,7 @@ class SaleOrder(models.Model):
     def action_confirm(self):
         """If we have a contract in the order, set it up"""
         self.filtered(
-            lambda order: (order.company_id.create_contract_at_sale_order_confirmation)
+            lambda order: order.company_id.create_contract_at_sale_order_confirmation
         ).action_create_contract()
         return super().action_confirm()
 
