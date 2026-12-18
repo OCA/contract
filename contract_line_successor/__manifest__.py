@@ -13,6 +13,7 @@
     "data": [
         "data/contract_renew_cron.xml",
         "security/ir.model.access.csv",
+        "security/res_groups.xml",
         "views/contract_template.xml",
         "views/contract_contract.xml",
         "views/contract_template_line.xml",
