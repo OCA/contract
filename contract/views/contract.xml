@@ -154,11 +154,22 @@
                                     <field name="quantity" />
                                     <field
                                         name="uom_id"
-                                        context="{'active_test': True}"
+                                        column_invisible="True"
+                                        groups="!uom.group_uom"
+                                    />
+                                    <field
+                                        name="uom_id"
+                                        string="UoM"
+                                        groups="uom.group_uom"
+                                        context="{'active_test': True, 'company_id': parent.company_id}"
+                                        options="{'no_open': True}"
+                                        width="60px"
+                                        optional="show"
                                     />
                                     <field
                                         name="automatic_price"
                                         column_invisible="parent.contract_type == 'purchase'"
+                                        optional="show"
                                     />
                                     <field
                                         name="price_unit"
@@ -169,23 +180,14 @@
                                         column_invisible="True"
                                     />
                                     <field name="discount" optional="show" />
-                                    <field name="price_subtotal" />
-                                    <field
-                                        name="recurring_interval"
-                                        column_invisible="True"
-                                    />
-                                    <field
-                                        name="recurring_rule_type"
-                                        column_invisible="True"
-                                    />
+                                    <field name="price_subtotal" optional="show" />
+                                    <field name="recurring_interval" optional="hide" />
+                                    <field name="recurring_rule_type" optional="hide" />
                                     <field
                                         name="recurring_invoicing_type"
-                                        column_invisible="True"
+                                        optional="hide"
                                     />
-                                    <field
-                                        name="recurring_next_date"
-                                        column_invisible="True"
-                                    />
+                                    <field name="recurring_next_date" optional="hide" />
                                     <field name="date_start" column_invisible="True" />
                                     <field name="date_end" />
                                     <field
@@ -241,11 +243,22 @@
                                     <field name="quantity" />
                                     <field
                                         name="uom_id"
-                                        context="{'active_test': True}"
+                                        column_invisible="True"
+                                        groups="!uom.group_uom"
+                                    />
+                                    <field
+                                        name="uom_id"
+                                        string="UoM"
+                                        groups="uom.group_uom"
+                                        context="{'active_test': True, 'company_id': parent.company_id}"
+                                        options="{'no_open': True}"
+                                        width="60px"
+                                        optional="show"
                                     />
                                     <field
                                         name="automatic_price"
                                         column_invisible="parent.contract_type == 'purchase'"
+                                        optional="show"
                                     />
                                     <field
                                         name="price_unit"
@@ -257,17 +270,11 @@
                                     />
                                     <field name="discount" optional="show" />
                                     <field name="price_subtotal" optional="hide" />
-                                    <field
-                                        name="recurring_interval"
-                                        column_invisible="True"
-                                    />
-                                    <field
-                                        name="recurring_rule_type"
-                                        column_invisible="True"
-                                    />
+                                    <field name="recurring_interval" optional="hide" />
+                                    <field name="recurring_rule_type" optional="hide" />
                                     <field
                                         name="recurring_invoicing_type"
-                                        column_invisible="True"
+                                        optional="hide"
                                     />
                                     <field name="date_start" required="1" />
                                     <field name="date_end" />
