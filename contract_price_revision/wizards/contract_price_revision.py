@@ -66,8 +66,11 @@ class ContractPriceRevisionWizard(models.TransientModel):
         contracts = self.env["contract.contract"].browse(active_ids)
         for line in self._get_contract_lines_to_revise(contracts):
             date_end = self._get_old_line_date_end(line)
-            line.stop(date_end)
+            # Create the new line before stopping the old one otherwise there
+            # could be no lines anymore to invoice and the contract
+            # recurring_next_date will reset to the date start
             new_line = line.copy(self._get_new_line_value(line))
+            line.stop(date_end)
             line.update({"successor_contract_line_id": new_line.id})
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "contract.action_customer_contract"
