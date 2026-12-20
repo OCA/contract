@@ -408,6 +408,21 @@ class ContractContract(models.Model):
                 ):
                     self[field_name] = self.contract_template_id[field_name]
 
+    @api.depends("contract_template_id")
+    def _compute_journal_id(self):
+        """
+        As journal_id is computed, the field change is ignored in onchange.
+        But if journal is defined in template, it will be never applied.
+        So, override the compute to do so.
+        """
+        records_to_compute = self.browse()
+        for record in self:
+            if record.contract_template_id.journal_id:
+                record.journal_id = record.contract_template_id.journal_id
+            else:
+                records_to_compute += record
+        return super(ContractContract, records_to_compute)._compute_journal_id()
+
     @api.onchange("partner_id", "company_id")
     def _onchange_partner_id(self):
         partner = (
