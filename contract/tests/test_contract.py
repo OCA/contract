@@ -588,6 +588,24 @@ class TestContract(TestContractBase):
                     )
                 self.assertEqual(test_value, value)
 
+    def test_onchange_contract_template_unlinked(self):
+        """
+        Check if a deleted contract (1) has the same id as the template,
+        and as both template lines and contract lines have the same "contract_id"
+        field, that the contract_id is void in onchanges.
+
+        This test is just to illustrate the problem in real life as ids are not
+        predictables in test flows (and not modifiable easily). The triggered problem
+        occurs in some computes as the contract id has been deleted (in DB).
+        """
+        self.contract.browse(self.template.id).unlink()
+        with Form(self.env["contract.contract"]) as contract_form:
+            contract_form.contract_template_id = self.template
+            contract_form.name = "Test Contract"
+            contract_form.partner_id = self.partner
+        contract = contract_form.save()
+        self.assertTrue(contract)
+
     def test_send_mail_contract(self):
         result = self.contract.action_contract_send()
         self.assertEqual(result["res_model"], "mail.compose.message")
