@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="product_contract.ContractConfigurationButton">
+        <button
+            t-if="this.isConfigurableContract"
+            type="button"
+            class="btn btn-secondary oi"
+            data-icon="edit_square"
+            tabindex="-1"
+            draggable="false"
+            aria-label="Configure contract"
+            data-tooltip="Configure contract"
+            t-on-click="() => this.onEditContractConfiguration()"
+        />
+    </t>
+
+    <t t-inherit="sale.SaleLabelTextField" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_configuration_button')]" position="before">
+            <t t-call="product_contract.ContractConfigurationButton" />
+        </xpath>
+    </t>
+
+    <t t-inherit="sale.SaleProductField" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_configuration_button')]" position="before">
+            <t t-call="product_contract.ContractConfigurationButton" />
+        </xpath>
+    </t>
+
+
+</templates>
