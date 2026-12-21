@@ -17,6 +17,7 @@
         "views/contract_template_line.xml",
         "views/contract_line_formula.xml",
         "views/contract_line_views.xml",
+        "views/contract_portal_templates.xml",
         "views/contract_template.xml",
         "views/contract.xml",
     ],
