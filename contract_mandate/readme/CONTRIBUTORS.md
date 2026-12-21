@@ -1,4 +1,5 @@
-- Carlos Dauden \<<carlos.dauden@tecnativa.com>\>
+- [Tecnativa](https://www.tecnativa.com):
+  - Carlos Dauden
 - Thomas Binsfeld \<<thomas.binsfeld@acsone.eu>\>
 - Guillermo Llinares \<<guillermo@studio73.es>\>
 - Helly kapatel \<<helly.kapatel@initos.com>\>

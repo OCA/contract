@@ -1,10 +1,15 @@
-# Copyright 2017 Carlos Dauden - Tecnativa <carlos.dauden@tecnativa.com>
+# Copyright 2017 Carlos Dauden - Tecnativa
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.addons.contract.tests.test_contract import TestContractBase
 
 
 class TestContractMandate(TestContractBase):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -44,7 +49,7 @@ class TestContractMandate(TestContractBase):
             {"name": "Test Customer", "customer_payment_mode_id": cls.payment_mode.id}
         )
         cls.partner_bank = cls.env["res.partner.bank"].create(
-            {"acc_number": "1234", "partner_id": cls.partner.id}
+            {"account_number": "1234", "partner_id": cls.partner.id}
         )
         cls.mandate = cls.env["account.banking.mandate"].create(
             {

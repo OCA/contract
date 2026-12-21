@@ -1,10 +1,10 @@
-# Copyright 2017 Carlos Dauden - Tecnativa <carlos.dauden@tecnativa.com>
+# Copyright 2017 Carlos Dauden - Tecnativa
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
     "name": "Contract Mandate",
     "summary": "Mandate in contracts and their invoices",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Odoo Community Association (OCA), Tecnativa",
     "website": "https://github.com/OCA/contract",
     "depends": ["contract_payment_mode", "account_banking_mandate"],

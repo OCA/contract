@@ -40,6 +40,11 @@ invoices with this mandate.
 .. contents::
    :local:
 
+Configuration
+=============
+
+Your user should be a Sales Manager or Accountant.
+
 Usage
 =====
 
@@ -72,7 +77,10 @@ Authors
 Contributors
 ------------
 
--  Carlos Dauden <carlos.dauden@tecnativa.com>
+-  `Tecnativa <https://www.tecnativa.com>`__:
+
+   -  Carlos Dauden
+
 -  Thomas Binsfeld <thomas.binsfeld@acsone.eu>
 -  Guillermo Llinares <guillermo@studio73.es>
 -  Helly kapatel <helly.kapatel@initos.com>
