@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="portal_contract_page" inherit_id="contract.portal_contract_page">
+        <xpath expr="//td[@name='td_quantity']/span" position="attributes">
+            <attribute name="t-if">line.qty_type != 'variable'</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_quantity']/span" position="after">
+            <span
+                t-else=""
+                class="text-muted fst-italic"
+                style="font-size: .8em;"
+            >Variable</span>
+        </xpath>
+    </template>
+</odoo>
