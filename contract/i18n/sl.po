@@ -106,14 +106,14 @@ msgid ""
 msgstr ""
 "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
 "serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
-"                <p>Pozdravljeni, <t t-out=\"object.partner_id.name or '' \"/>"
-",</p>\n"
+"                <p>Pozdravljeni, <t t-out=\"object.partner_id.name or '' \"/"
+">,</p>\n"
 "                <p>Ustvarjena je bila nova pogodba: </p>\n"
 "\n"
-"                <p style=\"border-left: 1px solid #8e0000; margin-left: "
-"30px;\">\n"
-"                    &amp;nbsp;&amp;nbsp;<strong>PODATKI O POGODBI</strong>"
-"<br/>\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: 30px;"
+"\">\n"
+"                    &amp;nbsp;&amp;nbsp;<strong>PODATKI O POGODBI</"
+"strong><br/>\n"
 "                    &amp;nbsp;&amp;nbsp;Pogodba: <strong t-"
 "out=\"object.name\"/><br/>\n"
 "                    <t t-if=\"object.date_start\">\n"
@@ -153,10 +153,10 @@ msgstr ""
 "line-height: 16px; background-color: #F2F2F2;\">\n"
 "                    <span style=\"color: #222; margin-bottom: 5px; display: "
 "block; \">\n"
-"                        <address t-field=\"object.company_id.sudo()"
-".partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, "
-"&quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], "
-"&quot;no_marker&quot;: True}\"/>\n"
+"                        <address t-"
+"field=\"object.company_id.sudo().partner_id\" t-"
+"options=\"{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: "
+"[&quot;name&quot;, &quot;address&quot;], &quot;no_marker&quot;: True}\"/>\n"
 "                    </span>\n"
 "                    <t t-if=\"object.company_id.phone\">\n"
 "                        <div style=\"margin-top: 0px; margin-right: 0px; "
@@ -1974,22 +1974,10 @@ msgid "by contract"
 msgstr "po pogodbi"
 
 #. module: contract
-#. odoo-python
-#: code:addons/contract/controllers/main.py:0
-msgid "contract_type"
-msgstr ""
-
-#. module: contract
 #: model_terms:ir.ui.view,arch_db:contract.contract_contract_form_view
 #: model_terms:ir.ui.view,arch_db:contract.contract_template_form_view
 msgid "e.g. Contract XYZ"
 msgstr "npr. Pogodba XYZ"
-
-#. module: contract
-#. odoo-python
-#: code:addons/contract/wizards/contract_manually_create_invoice.py:0
-msgid "id"
-msgstr "id"
 
 #. module: contract
 #: model:mail.template,subject:contract.email_contract_template
@@ -2005,6 +1993,9 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }} Pogodba (Sklic {{ object.name or 'n/a' }}) - "
 "Spremembe"
+
+#~ msgid "id"
+#~ msgstr "id"
 
 #~ msgid ""
 #~ "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
