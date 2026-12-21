@@ -3,7 +3,7 @@
 # Copyright 2020 Tecnativa - Pedro M. Baeza
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-
+import re
 import warnings
 
 from dateutil.relativedelta import relativedelta
@@ -397,3 +397,30 @@ class ContractLine(models.Model):
             total_amount += subtotal
             current_period_start += period_length
         return total_amount
+
+    def _get_portal_placeholders(self):
+        """Return the available placeholders and their translated labels.
+        Override this method to add custom placeholders.
+        """
+        return {
+            "#START#": self.env._("Start date"),
+            "#END#": self.env._("End date"),
+            "#INVOICEMONTHNAME#": self.env._("Invoice month"),
+        }
+
+    def _get_portal_description_parts(self):
+        """Split the contract line description into text and placeholders.
+        Return a list of (text, is_placeholder) tuples so that the portal
+        can display translated placeholders as badges while preserving
+        the original description.
+        """
+        self.ensure_one()
+        placeholders = self._get_portal_placeholders()
+        if not placeholders:
+            return [(self.name or "", False)]
+        pattern = f"({'|'.join(map(re.escape, placeholders))})"
+        return [
+            (placeholders.get(part, part), part in placeholders)
+            for part in re.split(pattern, self.name or "")
+            if part
+        ]

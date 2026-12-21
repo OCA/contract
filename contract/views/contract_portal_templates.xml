@@ -232,7 +232,13 @@
                                 >
                                     <t t-if="not line.display_type">
                                         <td name="td_name">
-                                            <span t-field="line.name" />
+                                            <span
+                                                t-foreach="line._get_portal_description_parts()"
+                                                t-as="part"
+                                                t-att-class="'badge rounded-pill bg-info-subtle text-info-emphasis' if part[1] else ''"
+                                                style="white-space: pre-wrap"
+                                                t-out="part[0]"
+                                            />
                                         </td>
                                         <td name="td_quantity" class="text-right">
                                             <span t-field="line.quantity" />
