@@ -302,6 +302,35 @@ class TestContract(TestContractBase):
         self.assertAlmostEqual(self.inv_line.price_subtotal, 50.0)
         self.assertEqual(self.contract.user_id, self.invoice_monthly.user_id)
 
+    def test_init_recurring_next_date(self):
+        """Invoice a contract without recurring next date set"""
+        contract = self.env["contract.contract"].create(
+            {
+                "name": "Test Contract",
+                "partner_id": self.partner.id,
+                "pricelist_id": self.partner.property_product_pricelist.id,
+                "line_recurrence": True,
+                "contract_type": "sale",
+                "recurring_interval": 1,
+                "recurring_rule_type": "monthly",
+                "date_start": "2018-01-15",
+                "contract_line_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.product_1.id,
+                            "name": "Database Administration 25",
+                            "quantity": 2.0,
+                            "uom_id": self.product_1.uom_id.id,
+                            "price_unit": 200.0,
+                        },
+                    )
+                ],
+            }
+        )
+        contract.recurring_create_invoice()
+        new_invoice = contract._get_related_invoices()
+        self.assertTrue(new_invoice)
+
     def test_contract_level_recurrence(self):
         self.contract3.recurring_create_invoice()
         self.contract3.flush_recordset()
@@ -1110,11 +1139,23 @@ class TestContract(TestContractBase):
             self.assertEqual(result, _get_result(), _error_message(*combination))
 
     def test_recurring_next_date(self):
-        """recurring next date for a contract is the min for all lines"""
-        self.contract.recurring_create_invoice()
+        """recurring next date for a contract is the min of lines
+
+        Only lines with a next period to invoice are considered.
+        """
+        new_contract_line = self.acct_line.copy()
+        new_contract_line.recurring_next_date += relativedelta(days=1)
         self.assertEqual(
             self.contract.recurring_next_date,
             min(self.contract.contract_line_ids.mapped("recurring_next_date")),
+        )
+        self.assertTrue(bool(self.acct_line.next_period_date_start))
+        self.acct_line.last_date_invoiced = self.acct_line.recurring_next_date
+        self.acct_line.date_end = self.acct_line.last_date_invoiced
+        self.assertFalse(bool(self.acct_line.next_period_date_start))
+        self.assertEqual(
+            self.contract.recurring_next_date,
+            new_contract_line.recurring_next_date,
         )
 
     def test_cron_recurring_create_invoice(self):
