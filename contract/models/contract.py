@@ -174,15 +174,17 @@ class ContractContract(models.Model):
         "recurring_interval",
         "date_end",
         "contract_line_ids.recurring_next_date",
+        "contract_line_ids.next_period_date_start",
         "contract_line_ids.is_canceled",
     )
     def _compute_recurring_next_date(self):
         for contract in self:
             recurring_next_date = contract.contract_line_ids.filtered(
                 lambda line: (
-                    line.recurring_next_date
-                    and not line.is_canceled
+                    not line.is_canceled
                     and (not line.display_type or line.is_recurring_note)
+                    and line.recurring_next_date
+                    and line.next_period_date_start
                 )
             ).mapped("recurring_next_date")
             # we give priority to computation from date_start if modified

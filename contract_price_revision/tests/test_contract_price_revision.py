@@ -4,6 +4,9 @@
 # Copyright 2023 Tecnativa - Carolina Fernandez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+
+from odoo import fields
+
 from odoo.addons.contract.tests.test_contract import TestContractBase
 
 
@@ -59,6 +62,23 @@ class TestContractPriceRevision(TestContractBase):
             lambda x: x.price_unit == 120.0
         )
         self.assertEqual(len(lines), 1)
+
+    def test_contract_price_revision_recurring_next_date(self):
+        """Ensure the recurring_next_date is kept"""
+        self.assertEqual(len(self.contract.contract_line_ids), 1)
+        self.contract.line_recurrence = False
+        self.acct_line.date_start = "2017-01-01"
+        self.contract.date_start = "2017-01-01"
+        self.contract.date_end = "2018-12-31"
+        self.acct_line.last_date_invoiced = "2018-01-31"
+        self.acct_line.recurring_next_date = "2018-01-20"
+        self._create_wizard(value=100.0)
+        self.execute_wizard()
+        self.assertEqual(
+            self.contract.recurring_next_date, fields.Date.from_string("2018-02-01")
+        )
+        self.assertEqual(self.contract.date_end, fields.Date.from_string("2018-12-31"))
+        self.assertEqual(len(self.contract.contract_line_ids.ids), 2)
 
     def test_contract_price_revision_invoicing(self):
         # We need to define the appropriate value for recurring_next_date. The value
