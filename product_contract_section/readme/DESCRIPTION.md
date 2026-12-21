@@ -4,7 +4,8 @@
 - This module propagates the sale order's section and note lines to the
   generated contract:
 
-  - each display line is attached to the contract(s) of the product lines
-    placed beneath it,
-  - a section shared by several contracts is repeated in each of them,
+  - a section is attached to the contract(s) of the product lines it spans,
+    and is repeated in each of them when it is shared,
+  - a note is attached to the contract of the product line it documents,
+    whether that line sits above or below it,
   - the original ordering is preserved.

@@ -130,7 +130,9 @@ class TestProductContractSection(TransactionCase):
         self._generate_contracts(order)
         contract_a = self._get_contract(order, self.product_a)
         contract_b = self._get_contract(order, self.product_b)
-        self.assertEqual(self._notes(contract_a).mapped("name"), ["N"])
+        note = self._notes(contract_a)
+        self.assertEqual(note.mapped("name"), ["N"])
+        self.assertEqual(note.note_invoicing_mode, "with_previous_line")
         self.assertFalse(self._notes(contract_b))
 
     def test_section_span_stops_at_next_section(self):
@@ -150,9 +152,9 @@ class TestProductContractSection(TransactionCase):
         self.assertEqual(self._sections(contract_a).mapped("name"), ["S1"])
         self.assertEqual(self._sections(contract_b).mapped("name"), ["S2"])
 
-    def test_note_without_product_above_not_propagated(self):
-        # A note with no product line above it (only a section) has nothing to
-        # attach to and is dropped.
+    def test_note_above_product_attached_to_following_contract(self):
+        # A note with no product line above it (only a section) falls back to
+        # the product line below it, and is invoiced with that line.
         order = self._create_order(
             [
                 {"display_type": "line_section", "name": "S", "sequence": 10},
@@ -162,8 +164,67 @@ class TestProductContractSection(TransactionCase):
         )
         self._generate_contracts(order)
         contract_a = self._get_contract(order, self.product_a)
-        self.assertFalse(self._notes(contract_a))
+        note = self._notes(contract_a)
+        self.assertEqual(note.mapped("name"), ["N"])
+        self.assertEqual(note.note_invoicing_mode, "with_next_line")
         self.assertEqual(self._sections(contract_a).mapped("name"), ["S"])
+
+    def test_note_as_first_order_line_attached_to_following_contract(self):
+        order = self._create_order(
+            [
+                {"display_type": "line_note", "name": "N", "sequence": 10},
+                self._get_product_line_vals(self.product_a, 20),
+            ]
+        )
+        self._generate_contracts(order)
+        contract_a = self._get_contract(order, self.product_a)
+        self.assertEqual(self._notes(contract_a).mapped("name"), ["N"])
+
+    def test_consecutive_notes_above_product_all_propagated(self):
+        # Both notes attach to the product line below them: the lookup skips
+        # over the other note instead of stopping at it.
+        order = self._create_order(
+            [
+                {"display_type": "line_section", "name": "S", "sequence": 10},
+                {"display_type": "line_note", "name": "N1", "sequence": 20},
+                {"display_type": "line_note", "name": "N2", "sequence": 30},
+                self._get_product_line_vals(self.product_a, 40),
+            ]
+        )
+        self._generate_contracts(order)
+        contract_a = self._get_contract(order, self.product_a)
+        self.assertEqual(self._notes(contract_a).mapped("name"), ["N1", "N2"])
+
+    def test_note_not_attached_across_section_boundary(self):
+        # The product line above the note is in the previous section, so the
+        # note attaches to the product line of its own section instead.
+        order = self._create_order(
+            [
+                self._get_product_line_vals(self.product_a, 10),
+                {"display_type": "line_section", "name": "S", "sequence": 20},
+                {"display_type": "line_note", "name": "N", "sequence": 30},
+                self._get_product_line_vals(self.product_b, 40),
+            ]
+        )
+        self._generate_contracts(order)
+        contract_a = self._get_contract(order, self.product_a)
+        contract_b = self._get_contract(order, self.product_b)
+        self.assertFalse(self._notes(contract_a))
+        self.assertEqual(self._notes(contract_b).mapped("name"), ["N"])
+
+    def test_note_without_adjacent_product_not_propagated(self):
+        # A note with no contract product on either side has nothing to attach
+        # to and is dropped.
+        order = self._create_order(
+            [
+                self._get_product_line_vals(self.product_a, 10),
+                {"display_type": "line_section", "name": "S", "sequence": 20},
+                {"display_type": "line_note", "name": "N", "sequence": 30},
+            ]
+        )
+        self._generate_contracts(order)
+        contract_a = self._get_contract(order, self.product_a)
+        self.assertFalse(self._notes(contract_a))
 
     def test_section_and_note_same_contract(self):
         order = self._create_order(

@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ================================
 Recurring - Contracts Management
 ================================
@@ -17,7 +13,7 @@ Recurring - Contracts Management
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fcontract-lightgray.png?logo=github
@@ -91,6 +87,13 @@ Usage
    price list and lines when creating a contract. To use it, just select
    the template on the contract and fields will be filled automatically.
 
+- Contract lines can be organised with sections and notes, which are
+  carried over to the generated invoices. A note is invoiced along with
+  the line it documents: its *Note Invoicing Mode* tells whether that is
+  the line above or the line below it, and a note placed at the top of
+  the contract or right under a section header is invoiced with the next
+  line in any case. The setting is on the line form, reachable with the
+  *View* button at the end of the row.
 - If you are an Accounting Administrator, you can merge Contracts
   together by selecting them, and then Actions > Merge. Note that all
   the selected contracts must be for the same partner.
@@ -145,6 +148,8 @@ Contributors
 - Thomas Binsfeld <thomas.binsfeld@acsone.eu>
 
 - Guillaume Vandamme <guillaume.vandamme@acsone.eu>
+
+- Tobias Zehntner <tobias.zehntner@acsone.eu>
 
 - Raphaël Reverdy <raphael.reverdy@akretion.com>
 
