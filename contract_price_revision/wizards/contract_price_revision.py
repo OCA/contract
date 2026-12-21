@@ -52,7 +52,7 @@ class ContractPriceRevisionWizard(models.TransientModel):
         self.ensure_one()
         return line._prepare_value_for_plan_successor_price(
             self.date_start,
-            self.date_end,
+            self.date_end or line.date_end or line.contract_id.date_end,
             line.is_auto_renew,
             self._get_new_price(line),
             False,
@@ -69,7 +69,9 @@ class ContractPriceRevisionWizard(models.TransientModel):
             # Create the new line before stopping the old one otherwise there
             # could be no lines anymore to invoice and the contract
             # recurring_next_date will reset to the date start
-            new_line = line.copy(self._get_new_line_value(line))
+            values = self._get_new_line_value(line)
+            values["predecessor_contract_line_id"] = False
+            new_line = line.copy(values)
             line.stop(date_end)
             line.update({"successor_contract_line_id": new_line.id})
         action = self.env["ir.actions.act_window"]._for_xml_id(
