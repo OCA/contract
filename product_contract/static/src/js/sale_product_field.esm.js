@@ -1,27 +1,13 @@
 import {patch} from "@web/core/utils/patch";
+import {SaleLabelTextField} from "@sale/js/sale_label_text/sale_label_text";
+import {SaleOrderLineProductField} from "@sale/js/sale_product_field/sale_product_field";
 import {useService} from "@web/core/utils/hooks";
-import {SaleOrderLineProductField} from "@sale/js/sale_product_field";
 
-patch(SaleOrderLineProductField.prototype, {
+const productContractMixin = () => ({
     setup() {
         super.setup(...arguments);
         this.lastContractData = false;
         this.action = useService("action");
-    },
-
-    get extraLines() {
-        var res = super.extraLines;
-        if (
-            this.props.record.data.is_contract &&
-            this.props.record.data.product_contract_description
-        ) {
-            for (var val of this.props.record.data.product_contract_description.split(
-                "||"
-            )) {
-                res.push(val);
-            }
-        }
-        return res;
     },
 
     async _onProductUpdate() {
@@ -31,14 +17,14 @@ patch(SaleOrderLineProductField.prototype, {
         }
     },
 
-    _editProductConfiguration() {
+    async onEditConfiguration() {
         if (
             this.props.record.data.is_configurable_product &&
             this.props.record.data.is_contract
         ) {
             this.lastContractData = this.contractData;
         }
-        super._editProductConfiguration(...arguments);
+        return super.onEditConfiguration(...arguments);
     },
 
     onEditContractConfiguration() {
@@ -104,7 +90,7 @@ patch(SaleOrderLineProductField.prototype, {
         this.action.doAction("product_contract.product_contract_configurator_action", {
             additionalContext: actionContext,
             onClose: async (closeInfo) => {
-                if (closeInfo && !closeInfo.special) {
+                if (closeInfo?.productContractConfiguration) {
                     this.props.record._update(closeInfo.productContractConfiguration, {
                         withoutOnchange: true,
                     });
@@ -117,3 +103,6 @@ patch(SaleOrderLineProductField.prototype, {
         });
     },
 });
+
+patch(SaleOrderLineProductField.prototype, productContractMixin());
+patch(SaleLabelTextField.prototype, productContractMixin());

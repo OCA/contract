@@ -48,27 +48,18 @@ class SaleOrderLine(models.Model):
         :return: new contract line dict
         """
         self.ensure_one()
-        recurring_next_date = self.env[
-            "contract.line"
-        ]._compute_first_recurring_next_date(
-            self.date_start or fields.Date.today(),
-            self.recurring_invoicing_type,
-            self.recurring_rule_type,
-            1,
-        )
         termination_notice_interval = self.product_id.termination_notice_interval
         termination_notice_rule_type = self.product_id.termination_notice_rule_type
         return {
             "sequence": self.sequence,
             "product_id": self.product_id.id,
-            "name": self.name.split(":\n")[0],
+            "name": self.name,
             "quantity": self._get_contract_line_qty(),
             "uom_id": self.product_uom_id.id,
             "price_unit": self.price_unit,
             "discount": self.discount,
             "date_end": self.date_end,
             "date_start": self.date_start or fields.Date.today(),
-            "recurring_next_date": recurring_next_date,
             "recurring_interval": self.recurring_interval,
             "recurring_invoicing_type": self.recurring_invoicing_type,
             "recurring_rule_type": self.recurring_rule_type,
@@ -109,26 +100,26 @@ class SaleOrderLine(models.Model):
     @api.constrains("contract_id")
     def _check_contract_sale_partner(self):
         for rec in self:
-            if rec.contract_id:
-                if rec.order_id.partner_id != rec.contract_id.partner_id:
-                    raise ValidationError(
-                        self.env._(
-                            "Sale Order and contract should be "
-                            "linked to the same partner"
-                        )
+            if (
+                rec.contract_id
+                and rec.order_id.partner_id != rec.contract_id.partner_id
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "Sale Order and contract should be linked to the same partner"
                     )
+                )
 
     @api.constrains("product_id", "contract_id")
     def _check_contract_sale_contract_template(self):
         for rec in self:
-            if rec.contract_id:
-                if (
-                    rec.contract_id.contract_template_id
-                    and rec.contract_template_id != rec.contract_id.contract_template_id
-                ):
-                    raise ValidationError(
-                        self.env._("Contract product has different contract template")
-                    )
+            if rec.contract_id and (
+                rec.contract_id.contract_template_id
+                and rec.contract_template_id != rec.contract_id.contract_template_id
+            ):
+                raise ValidationError(
+                    self.env._("Contract product has different contract template")
+                )
 
     def _compute_invoice_status(self):
         res = super()._compute_invoice_status()
@@ -253,7 +244,6 @@ class SaleOrderLine(models.Model):
         self.ensure_one()
         name_format = self._get_contract_name_format()
         return name_format.format(
-            product=self.product_id.display_name,
             recurring_rule=recurring_rule_label,
             invoicing_type=invoicing_type_label,
             date_text=date_text,
@@ -262,9 +252,7 @@ class SaleOrderLine(models.Model):
     def _get_contract_name_format(self):
         self.ensure_one()
         return self.env._(
-            """{product}:
-            - Recurrency: {recurring_rule}
-            - Invoicing Type: {invoicing_type}
-            - Date: {date_text}
-            """
+            "- Recurrence: {recurring_rule}\n"
+            "- Invoicing Type: {invoicing_type}\n"
+            "- Date: {date_text}"
         )

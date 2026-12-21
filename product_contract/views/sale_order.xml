@@ -23,9 +23,9 @@
                 <button
                     name="action_show_contracts"
                     type="object"
-                    icon="fa-book"
+                    icon="book"
                     class="oe_stat_button"
-                    insivible="is_contract != True or state not in ['sale', 'done'] or contract_count == 0"
+                    invisible="is_contract != True or state not in ['sale', 'done'] or contract_count == 0"
                 >
                     <field string="Contracts" name="contract_count" widget="statinfo" />
                 </button>
@@ -104,7 +104,7 @@
                 </group>
             </xpath>
             <xpath
-                expr="//field[@name='order_line']/list//field[@name='price_total']"
+                expr="//field[@name='order_line']/list/column[field[@name='price_total']][last()]"
                 position="after"
             >
                 <field name="contract_template_id" column_invisible="1" />

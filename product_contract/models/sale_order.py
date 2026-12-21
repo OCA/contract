@@ -48,11 +48,12 @@ class SaleOrder(models.Model):
 
     @api.depends("order_line")
     def _compute_is_contract(self):
-        self.is_contract = any(
-            self.order_line.filtered(lambda ol: not ol.avoid_create_contract).mapped(
-                "is_contract"
+        for order in self:
+            order.is_contract = any(
+                order.order_line.filtered(
+                    lambda ol: not ol.avoid_create_contract
+                ).mapped("is_contract")
             )
-        )
 
     def _prepare_contract_value(self, contract_template):
         self.ensure_one()
@@ -75,8 +76,8 @@ class SaleOrder(models.Model):
     def action_create_contract(self):
         contract_model = self.env["contract.contract"]
         contracts = []
-        lines_without_contract = self.env["sale.order.line"].browse()
         for rec in self.filtered("is_contract"):
+            lines_without_contract = self.env["sale.order.line"].browse()
             line_to_create_contract = rec.order_line.filtered(
                 lambda r: (
                     not r.contract_id

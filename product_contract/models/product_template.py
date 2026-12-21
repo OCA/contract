@@ -178,7 +178,7 @@ class ProductTemplate(models.Model):
         """
         Contract product should be service type
         """
-        if any([product.is_contract and product.type != "service" for product in self]):
+        if any(product.is_contract and product.type != "service" for product in self):
             raise ValidationError(self.env._("Contract product should be service type"))
 
     @api.constrains("recurrence_number")

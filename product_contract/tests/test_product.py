@@ -2,21 +2,18 @@
 # Copyright 2018 ACSONE SA/NV.
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from odoo import Command
 from odoo.exceptions import ValidationError
-from odoo.tests.common import TransactionCase
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestProductTemplate(TransactionCase):
+class TestProductTemplate(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(
-            context=dict(
-                cls.env.context,
-                tracking_disable=True,
-                no_reset_password=True,
-            )
-        )
         cls.service_product = cls.env["product.product"].create(
             {"name": "Test Service", "type": "service"}
         )
@@ -93,3 +90,29 @@ class TestProductTemplate(TransactionCase):
         with self.assertRaises(ValidationError):
             self.service_product.termination_notice_interval = -1
         self.service_product.termination_notice_interval = 0
+
+    def test_confirm_multiple_orders(self):
+        """Each order should create its own contract when confirmed in batch."""
+        self.service_product.write(
+            {"property_contract_template_id": False, "is_contract": True}
+        )
+        partner_2 = self.env["res.partner"].create({"name": "Test Partner 2"})
+        sale_order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner,
+                "order_line": [Command.create({"product_id": self.service_product.id})],
+            }
+        )
+        sale_order_2 = sale_order.copy()
+        sale_order_2.partner_id = partner_2
+        orders = sale_order | sale_order_2
+        orders.action_confirm()
+        contracts = orders.order_line.mapped("contract_id")
+        self.assertEqual(len(contracts), 2)
+        for order in orders:
+            contract = order.order_line.mapped("contract_id")
+            self.assertEqual(len(contract), 1)
+            self.assertEqual(
+                contract.contract_line_ids.mapped("sale_order_line_id"),
+                order.order_line,
+            )
