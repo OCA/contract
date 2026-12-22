@@ -25,15 +25,13 @@ msgstr ""
 msgid ""
 "<code>\n"
 "                                    result =\n"
-"                                    env['product.product']."
-"search_count([('sale_ok',\n"
+"                                    env['product.product'].search_count([('sale_ok',\n"
 "                                    '=', True)])\n"
 "                                </code>"
 msgstr ""
 "<code>\n"
 "                                    result =\n"
-"                                    env['product.product']."
-"search_count([('sale_ok',\n"
+"                                    env['product.product'].search_count([('sale_ok',\n"
 "                                    '=', True)])\n"
 "                                </code>"
 
@@ -76,11 +74,6 @@ msgid "<i>user</i>: Current user."
 msgstr "<i>user</i>: Utilizador corrente."
 
 #. module: contract_variable_quantity
-#: model:ir.model,name:contract_variable_quantity.model_contract_abstract_contract_line
-msgid "Abstract Recurring Contract Line"
-msgstr "Linha de Contrato Recorrente Abstrato"
-
-#. module: contract_variable_quantity
 #: model_terms:ir.actions.act_window,help:contract_variable_quantity.action_contract_quantity_formula
 msgid "Click to create a new formula for variable quantities."
 msgstr "Clique para criar uma nova fórmula para quantidades variáveis."
@@ -107,6 +100,11 @@ msgid "Contract Line Formula"
 msgstr "Fórmula de Linha de Contrato"
 
 #. module: contract_variable_quantity
+#: model:ir.model,name:contract_variable_quantity.model_contract_template_line
+msgid "Contract Template Line"
+msgstr ""
+
+#. module: contract_variable_quantity
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line_qty_formula__create_uid
 msgid "Created by"
 msgstr "Criado por"
@@ -117,14 +115,16 @@ msgid "Created on"
 msgstr "Criado em"
 
 #. module: contract_variable_quantity
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_contract__display_name
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line__display_name
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line_qty_formula__display_name
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_template_line__display_name
 msgid "Display Name"
 msgstr "Nome a Apresentar"
 
 #. module: contract_variable_quantity
 #. odoo-python
 #: code:addons/contract_variable_quantity/models/contract_line_formula.py:0
-#, python-format
 msgid ""
 "Error evaluating code.\n"
 "Details: %s"
@@ -138,7 +138,6 @@ msgid "Example of Python code"
 msgstr "Exemplo de Código Python"
 
 #. module: contract_variable_quantity
-#: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_abstract_contract_line__qty_type__fixed
 #: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_line__qty_type__fixed
 #: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_template_line__qty_type__fixed
 msgid "Fixed quantity"
@@ -156,7 +155,10 @@ msgid "Help with Python expressions."
 msgstr "Ajuda de expressões Python."
 
 #. module: contract_variable_quantity
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_contract__id
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line__id
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line_qty_formula__id
+#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_template_line__id
 msgid "ID"
 msgstr "ID"
 
@@ -186,19 +188,16 @@ msgstr "Nome"
 #. module: contract_variable_quantity
 #. odoo-python
 #: code:addons/contract_variable_quantity/models/contract_line_formula.py:0
-#, python-format
 msgid "No valid result returned."
 msgstr "Não foi retornado nenhum resultado válido."
 
 #. module: contract_variable_quantity
-#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_abstract_contract_line__qty_formula_id
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line__qty_formula_id
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_template_line__qty_formula_id
 msgid "Qty. formula"
 msgstr "Fórmula de Qtd."
 
 #. module: contract_variable_quantity
-#: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_abstract_contract_line__qty_type
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_line__qty_type
 #: model:ir.model.fields,field_description:contract_variable_quantity.field_contract_template_line__qty_type
 msgid "Qty. type"
@@ -215,7 +214,6 @@ msgid "Variable"
 msgstr ""
 
 #. module: contract_variable_quantity
-#: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_abstract_contract_line__qty_type__variable
 #: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_line__qty_type__variable
 #: model:ir.model.fields.selection,name:contract_variable_quantity.selection__contract_template_line__qty_type__variable
 msgid "Variable quantity"
@@ -240,6 +238,9 @@ msgstr ""
 "Tem que inserir um bloco válido de código Python que guarde, em algum "
 "momento, um valor float/integer na variável 'result' com a quantidade a "
 "faturar."
+
+#~ msgid "Abstract Recurring Contract Line"
+#~ msgstr "Linha de Contrato Recorrente Abstrato"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última Modificação Em"
