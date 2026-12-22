@@ -83,16 +83,24 @@ class ContractLine(models.Model):
         The computation is done **period by period**, to properly handle cases where
         the refund interval spans multiple theoretical billing periods. For each
         period, the prorated quantity is computed based on the refund start and end
-        dates, and then accumulated to obtain the total refund quantity.
+        dates (both included), converted to the precision of
+        ``account.move.line.quantity`` (as the ORM does when the invoice line is
+        created), then accumulated.
 
-        :param date to_refund_start_date: Start date of the refund period.
-        :param date to_refund_end_date: End date of the refund period.
-        :return: Total prorated refund quantity.
+        Rounding each period before summing, rather than rounding the sum, mirrors
+        what is done at invoicing time. The refund therefore cancels exactly what
+        was invoiced for these periods, and not a slightly different amount.
+
+        :param date to_refund_start_date: First day to refund (included).
+        :param date to_refund_end_date: Last day to refund (included).
+        :return: Total refund quantity, sum of the rounded per-period quantities.
         :rtype: float
         """
         self.ensure_one()
+        AccountMoveLine = self.env["account.move.line"]
+        quantity_field = AccountMoveLine._fields["quantity"]
         quantity = 0
-        while to_refund_start_date < to_refund_end_date:
+        while to_refund_start_date <= to_refund_end_date:
             next_period_date_end = min(
                 (
                     to_refund_start_date
@@ -111,8 +119,9 @@ class ContractLine(models.Model):
                 self.recurring_interval,
                 max_date_end=next_period_date_end,
             )
-            quantity += self.quantity * self.compute_prorated(
+            qty = self.quantity * self.compute_prorated(
                 to_refund_start_date, next_period_date_end, invoice_date
             )
+            quantity += quantity_field.convert_to_cache(qty, AccountMoveLine)
             to_refund_start_date = next_period_date_end + relativedelta(days=1)
         return quantity
