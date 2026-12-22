@@ -11,17 +11,16 @@ class SaleOrder(models.Model):
     def _get_invoiceable_lines(self, final=False):
         lines = super()._get_invoiceable_lines(final)
         if analytic_account := self.env.context.get("filter_on_analytic_account"):
-            for line in lines:
-                if not line.analytic_distribution:
-                    lines -= line
-                    continue
-                for account_ids, percent in line.analytic_distribution.items():
-                    if analytic_account not in [
-                        int(acc_id)
-                        for acc_id in account_ids.split(",")
-                        or not float_compare(
-                            percent, 100, precision_digits=line.analytic_precision
-                        )
-                    ]:
-                        lines -= line
+            lines = lines.filtered(
+                lambda line: any(
+                    analytic_account
+                    in {int(account_id) for account_id in account_ids.split(",")}
+                    and not float_compare(
+                        percent, 100, precision_digits=line.analytic_precision
+                    )
+                    for account_ids, percent in (
+                        line.analytic_distribution or {}
+                    ).items()
+                )
+            )
         return lines

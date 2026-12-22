@@ -12,6 +12,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @freeze_time("2016-02-28")
 class TestContractSaleInvoicing(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

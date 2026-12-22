@@ -19,10 +19,13 @@ class ContractContract(models.Model):
 
     def _recurring_create_invoice(self, date_ref=False):
         invoices = super()._recurring_create_invoice(date_ref)
-        invoice_by_contract = {}
-        for invoice in invoices:
-            contract = invoice.invoice_line_ids.contract_line_id.contract_id
-            invoice_by_contract[contract.id] = invoice
+        invoice_by_contract = {
+            contract.id: invoice
+            for invoice in invoices
+            for contract in invoice.invoice_line_ids.mapped(
+                "contract_line_id.contract_id"
+            )
+        }
         for contract in self:
             if not contract.invoicing_sales or not contract.recurring_next_date:
                 continue
@@ -31,7 +34,7 @@ class ContractContract(models.Model):
                     (
                         "order_line.distribution_analytic_account_ids",
                         "in",
-                        self.group_id.ids,
+                        contract.group_id.ids,
                     ),
                     (
                         "partner_invoice_id",
@@ -46,30 +49,26 @@ class ContractContract(models.Model):
                     ),
                 ]
             )
-            sales = sales.with_context(
-                filter_on_analytic_account=contract.group_id.id
-            ).filtered(lambda s: s._get_invoiceable_lines())
-            if not sales:
+            sales = sales.with_context(filter_on_analytic_account=contract.group_id.id)
+            sale_lines_to_invoice = sales._get_invoiceable_lines()
+            if not sale_lines_to_invoice:
                 continue
             # Add sales lines to existing invoice
-            if contract.invoicing_sales_into_contract and invoice_by_contract.get(
-                contract.id
-            ):
-                invoice = invoice_by_contract[contract.id]
-                sale_lines_to_invoice = sales.with_context(
-                    filter_on_analytic_account=contract.group_id.id
-                )._get_invoiceable_lines()
+            sales = sale_lines_to_invoice.order_id
+            invoice = invoice_by_contract.get(contract.id)
+            if contract.invoicing_sales_into_contract and invoice:
                 next_sequence = (
-                    max(invoice.invoice_line_ids.mapped("sequence") or [0]) + 1
+                    max(invoice.invoice_line_ids.mapped("sequence"), default=0) + 1
                 )
-                invoice_line_vals_list = []
-                for sale_line in sale_lines_to_invoice:
-                    invoice_line_vals = sale_line._prepare_invoice_line(
-                        sequence=next_sequence
+                invoice_line_vals_list = [
+                    {
+                        **sale_line._prepare_invoice_line(sequence=sequence),
+                        "move_id": invoice.id,
+                    }
+                    for sequence, sale_line in enumerate(
+                        sale_lines_to_invoice, start=next_sequence
                     )
-                    next_sequence += 1
-                    invoice_line_vals["move_id"] = invoice.id
-                    invoice_line_vals_list.append(invoice_line_vals)
+                ]
                 self.env["account.move.line"].create(invoice_line_vals_list)
             else:
                 # Create separate invoices for sales
