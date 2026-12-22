@@ -21,6 +21,11 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #. module: contract
+#: model:ir.actions.report,print_report_name:contract.report_contract
+msgid "(object._get_report_base_filename())"
+msgstr ""
+
+#. module: contract
 #: model:mail.template,body_html:contract.email_contract_template
 msgid ""
 "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
@@ -104,8 +109,8 @@ msgstr ""
 "                <p>Hola <t t-out=\"object.partner_id.name or '' \"/>,</p>\n"
 "                <p>Se ha creado un nuevo contrato: </p>\n"
 "\n"
-"                <p style=\"border-left: 1px solid #8e0000; margin-left: "
-"30px;\">\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: 30px;"
+"\">\n"
 "                    &amp;nbsp;&amp;nbsp;<strong>REFERENCIAS</strong><br/>\n"
 "                    &amp;nbsp;&amp;nbsp;Contrato: <strong t-"
 "out=\"object.name\"/><br/>\n"
@@ -147,17 +152,17 @@ msgstr ""
 "line-height: 16px; background-color: #F2F2F2;\">\n"
 "                    <span style=\"color: #222; margin-bottom: 5px; display: "
 "block; \">\n"
-"                        <address t-field=\"object.company_id.sudo()"
-".partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, "
-"&quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], "
-"&quot;no_marker&quot;: True}\"/>\n"
+"                        <address t-"
+"field=\"object.company_id.sudo().partner_id\" t-"
+"options=\"{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: "
+"[&quot;name&quot;, &quot;address&quot;], &quot;no_marker&quot;: True}\"/>\n"
 "                    </span>\n"
 "                    <t t-if=\"object.company_id.phone\">\n"
 "                        <div style=\"margin-top: 0px; margin-right: 0px; "
 "margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; "
 "padding-bottom: 0px; padding-left: 0px; \">\n"
-"                            Teléfono: <t t-out=\"object.company_id.phone\"/>"
-"\n"
+"                            Teléfono: <t t-out=\"object.company_id.phone\"/"
+">\n"
 "                        </div>\n"
 "                    </t>\n"
 "                    <t t-if=\"object.company_id.website\">\n"
@@ -982,17 +987,17 @@ msgid "End Date"
 msgstr "Fecha de finalización"
 
 #. module: contract
+#. odoo-python
+#: code:addons/contract/models/contract_line.py:0
+msgid "End date"
+msgstr "Fecha fin"
+
+#. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__invoice_generation_error
 msgid "Error message from the most recent failed scheduled invoicing run."
 msgstr ""
 "Mensaje de error de la última ejecución programada de facturación que ha "
 "fallado."
-
-#. module: contract
-#. odoo-python
-#: code:addons/contract/models/contract_line.py:0
-msgid "End date"
-msgstr "Fecha fin"
 
 #. module: contract
 #. odoo-python

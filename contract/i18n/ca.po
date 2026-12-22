@@ -108,8 +108,8 @@ msgstr ""
 "                <p>Hola <t t-out=\"object.partner_id.name or '' \"/>,</p>\n"
 "                <p>S'ha creat un nou contracte: </p>\n"
 "\n"
-"                <p style=\"border-left: 1px solid #8e0000; margin-left: "
-"30px;\">\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: 30px;"
+"\">\n"
 "                    &amp;nbsp;&amp;nbsp;<strong>REFERÈNCIES</strong><br/>\n"
 "                    &amp;nbsp;&amp;nbsp;Contracte: <strong t-"
 "out=\"object.name\"/><br/>\n"
@@ -151,10 +151,10 @@ msgstr ""
 "line-height: 16px; background-color: #F2F2F2;\">\n"
 "                    <span style=\"color: #222; margin-bottom: 5px; display: "
 "block; \">\n"
-"                        <address t-field=\"object.company_id.sudo()"
-".partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, "
-"&quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], "
-"&quot;no_marker&quot;: True}\"/>\n"
+"                        <address t-"
+"field=\"object.company_id.sudo().partner_id\" t-"
+"options=\"{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: "
+"[&quot;name&quot;, &quot;address&quot;], &quot;no_marker&quot;: True}\"/>\n"
 "                    </span>\n"
 "                    <t t-if=\"object.company_id.phone\">\n"
 "                        <div style=\"margin-top: 0px; margin-right: 0px; "
@@ -973,6 +973,12 @@ msgid "End Date"
 msgstr "Data de finalització"
 
 #. module: contract
+#. odoo-python
+#: code:addons/contract/models/contract_line.py:0
+msgid "End date"
+msgstr ""
+
+#. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__invoice_generation_error
 msgid "Error message from the most recent failed scheduled invoicing run."
 msgstr ""
@@ -1152,6 +1158,12 @@ msgstr "Factura creada"
 #: model:ir.model.fields,help:contract.field_contract_template_line__recurring_interval
 msgid "Invoice every (Days/Week/Month/Year)"
 msgstr "Facturar Cada (Dies/Setmana/Mes/Any)"
+
+#. module: contract
+#. odoo-python
+#: code:addons/contract/models/contract_line.py:0
+msgid "Invoice month"
+msgstr ""
 
 #. module: contract
 #. odoo-python
@@ -1742,6 +1754,12 @@ msgstr "Especifica l'interval per a la generació de factures automàtica."
 #: model:ir.model.fields,field_description:contract.field_contract_template_line__date_start
 msgid "Start Date"
 msgstr "Data d'inici"
+
+#. module: contract
+#. odoo-python
+#: code:addons/contract/models/contract_line.py:0
+msgid "Start date"
+msgstr ""
 
 #. module: contract
 #: model:ir.model.fields,help:contract.field_contract_contract__activity_state
