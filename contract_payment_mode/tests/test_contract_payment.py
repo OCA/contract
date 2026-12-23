@@ -27,7 +27,7 @@ class TestContractPaymentInit(BaseCommon):
 
         def _get_payment_method_information(self):
             res = Method_get_payment_method_information(self)
-            res["Test"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
+            res["Test"] = {"mode": "multi", "type": ("bank",)}
             return res
 
         with patch.object(
