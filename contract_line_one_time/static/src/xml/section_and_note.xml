@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 bosd
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t
+        t-name="contract_line_one_time.SectionAndNoteRecordRow"
+        t-inherit="account.SectionAndNoteListRenderer.RecordRow"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//DropdownItem[i[hasclass('fa-sticky-note-o')]]" position="after">
+            <DropdownItem
+                t-if="this.hasOneTimeField"
+                onSelected="() => this.toggleOneTime(record)"
+            >
+                <i
+                    class="me-1 fa fa-fw"
+                    t-att-class="record.data.is_one_time ? 'fa-check-square-o' : 'fa-square-o'"
+                />
+                <span>Invoice Once</span>
+            </DropdownItem>
+        </xpath>
+    </t>
+</templates>
