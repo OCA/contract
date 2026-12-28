@@ -38,6 +38,7 @@
         "views/res_config_settings.xml",
         "views/contract_portal_templates.xml",
         "wizards/contract_manually_create_invoice.xml",
+        "wizards/merge_views.xml",
     ],
     "assets": {
         "web.assets_frontend": ["contract/static/src/scss/frontend.scss"],

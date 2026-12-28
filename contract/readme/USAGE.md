@@ -29,6 +29,8 @@
     just select the template on the contract and fields will be filled
     automatically.
 
+- If you are an Accounting Administrator, you can merge Contracts together by selecting them, and then Actions > Merge.
+  Note that all the selected contracts must be for the same partner.
 - Contracts appear in portal to following users in every contract.
   Customer contracts are listed under *Your Contracts* and supplier
   contracts under *Our Contracts*, so a partner that is both never has to
