@@ -23,7 +23,11 @@
                         </group>
                         <group name="group_main_right">
                             <field name="journal_id" />
-                            <field name="pricelist_id" domain="pricelist_id_domain" />
+                            <field
+                                name="pricelist_id"
+                                domain="pricelist_id_domain"
+                                groups="product.group_product_pricelist"
+                            />
                             <field
                                 name="company_id"
                                 options="{'no_create': True}"
@@ -123,7 +127,7 @@
             <list>
                 <field name="name" />
                 <field name="contract_type" />
-                <field name="pricelist_id" />
+                <field name="pricelist_id" groups="product.group_product_pricelist" />
             </list>
         </field>
     </record>
@@ -135,7 +139,7 @@
             <search>
                 <field name="name" />
                 <field name="contract_type" />
-                <field name="pricelist_id" />
+                <field name="pricelist_id" groups="product.group_product_pricelist" />
                 <field name="journal_id" />
                 <filter
                     name="contract_type"
@@ -146,6 +150,7 @@
                     name="pricelist_id"
                     string="Pricelist"
                     context="{'group_by': 'pricelist_id'}"
+                    groups="product.group_product_pricelist"
                 />
                 <filter
                     name="journal_id"
