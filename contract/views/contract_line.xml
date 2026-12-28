@@ -85,6 +85,7 @@
             <list>
                 <field name="sequence" widget="handle" />
                 <field name="product_id" />
+                <field name="product_categ_id" optional="hide" />
                 <field name="name" />
                 <field
                     name="analytic_distribution"
@@ -139,6 +140,7 @@
                 <field name="contract_id" />
                 <field name="partner_id" />
                 <field name="product_id" />
+                <field name="product_categ_id" optional="hide" />
                 <field
                     name="analytic_distribution"
                     widget="analytic_distribution"
@@ -172,6 +174,7 @@
             <search>
                 <field name="contract_id" />
                 <field name="product_id" />
+                <field name="product_categ_id" />
                 <field name="name" />
                 <field name="date_start" />
                 <field name="date_end" />
@@ -208,6 +211,12 @@
                         domain="[]"
                         context="{'group_by':'product_id'}"
                     />
+                    <filter
+                        string="Product Category"
+                        name="group_by_product_categ"
+                        domain="[]"
+                        context="{'group_by':'product_categ_id'}"
+                    />
                     <separator />
                     <filter
                         string="Date start"
@@ -243,11 +252,22 @@
         </field>
     </record>
 
+    <record id="contract_line_view_graph" model="ir.ui.view">
+        <field name="name">contract.line.view.graph</field>
+        <field name="model">contract.line</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="product_categ_id" type="row" />
+                <field name="monthly_recurring" type="measure" />
+            </graph>
+        </field>
+    </record>
+
     <!-- Add action for contract lines -->
     <record id="action_supplier_contract_lines" model="ir.actions.act_window">
         <field name="name">Supplier Contract Lines</field>
         <field name="res_model">contract.line</field>
-        <field name="view_mode">list,pivot,form</field>
+        <field name="view_mode">list,pivot,form,graph</field>
         <field name="path">supplier-contract-lines</field>
         <field name="domain">[('contract_id.contract_type', '=', 'purchase')]</field>
         <field name="context">
@@ -260,7 +280,7 @@
     <record id="action_customer_contract_lines" model="ir.actions.act_window">
         <field name="name">Customer Contract Lines</field>
         <field name="res_model">contract.line</field>
-        <field name="view_mode">list,pivot,form</field>
+        <field name="view_mode">list,pivot,form,graph</field>
         <field name="path">customer-contract-lines</field>
         <field name="domain">[('contract_id.contract_type', '=', 'sale')]</field>
         <field name="context">
