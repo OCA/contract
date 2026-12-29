@@ -24,6 +24,7 @@ export class ProductContractConfiguratorController extends formView.Controller {
             auto_renew_interval,
             auto_renew_rule_type,
             contract_start_date_method,
+            avoid_create_contract,
         } = record.data;
         return {
             product_uom_qty,
@@ -40,6 +41,7 @@ export class ProductContractConfiguratorController extends formView.Controller {
             auto_renew_interval,
             auto_renew_rule_type,
             contract_start_date_method,
+            avoid_create_contract,
         };
     }
 
